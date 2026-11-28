@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Pham Minh Tien — Frontend Developer (React, Next.js, Vue, Angular)">
+<title>Pham Minh Tien — Frontend Developer CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+@page { size: A4; margin: 13mm 15mm 12mm; }
+:root { --accent:#0395DE; --text:#333; --gray:#5d5d5d; --light:#999; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif; font-size:9.6pt; line-height:1.38; color:var(--text); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+header { text-align:center; margin-bottom:9pt; }
+.name { font-family:Roboto,sans-serif; font-size:29pt; line-height:1.05; letter-spacing:.5pt; }
+.name .first { font-weight:300; color:var(--gray); } .name .last { font-weight:700; color:#222; }
+.position { font-family:"Source Sans 3",sans-serif; font-variant:small-caps; letter-spacing:.8pt; color:var(--accent); font-size:10.5pt; margin-top:3pt; }
+.contact { font-size:8.8pt; color:var(--gray); margin-top:4pt; }
+.contact span+span::before { content:"|"; color:#bbb; margin:0 7pt; }
+h2 { font-family:Roboto,sans-serif; font-size:13.5pt; font-weight:700; color:#222; margin:11pt 0 5pt; display:flex; align-items:center; gap:7pt; break-after:avoid; }
+h2 .hl { color:var(--accent); } h2::after { content:""; flex:1; border-top:.9pt solid #aaa; }
+p.summary { margin:0; color:var(--gray); text-align:justify; }
+.entry { margin-bottom:7pt; }
+.row { display:flex; justify-content:space-between; align-items:baseline; gap:10pt; }
+.org { font-weight:700; font-size:10.6pt; color:#222; }
+.loc { font-style:italic; color:var(--accent); font-size:9pt; white-space:nowrap; }
+.role { font-variant:small-caps; color:var(--gray); font-size:9.6pt; letter-spacing:.3pt; }
+.date { font-style:italic; color:var(--light); font-size:8.8pt; white-space:nowrap; }
+.ctx { color:var(--gray); font-size:9pt; margin:1.5pt 0 2pt; }
+.proj { margin:4pt 0 0 0; break-inside:avoid; }
+.proj-title { font-weight:600; color:#222; font-size:9.6pt; }
+.stack { color:var(--accent); font-size:8.5pt; }
+ul { margin:1.5pt 0 0; padding-left:12pt; }
+li { margin:0 0 1.4pt; color:#444; }
+li::marker { color:var(--accent); }
+b { font-weight:600; color:#222; }
+table.skills { width:100%; border-collapse:collapse; }
+table.skills td { vertical-align:top; padding:1.6pt 0; }
+table.skills td.k { width:27%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
+table.skills td.v { color:#444; }
+.avoid { break-inside:avoid; }
+a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
+@media screen { body { max-width: 210mm; margin: 28px auto; padding: 0 18px; } }
+@media (max-width: 640px) { .name { font-size: 24pt; } .row { flex-wrap: wrap; gap: 2pt 10pt; } table.skills td { display: block; } table.skills td.k { text-align: left; width: auto; padding-top: 6pt; } }
+</style></head><body>
+
+<header>
+  <div class="name"><span class="first">Phạm Minh</span> <span class="last">Tiến</span></div>
+  <div class="position">Frontend Developer · React / Next.js · Vue / Nuxt · Angular · AI-assisted Engineering</div>
+  <div class="contact"><span><a href="mailto:phaminhtien2424@gmail.com">phaminhtien2424@gmail.com</a></span><span><a href="https://github.com/tienpm98">github.com/tienpm98</a></span><span>Hanoi, Vietnam</span><span><a href="vi.html">Tiếng Việt</a></span></div>
+</header>
+
+<h2><span><span class="hl">Sum</span>mary</span></h2>
+<p class="summary">Frontend engineer with <b>6+ years of professional experience</b> building production web applications with React, Next.js, Vue/Nuxt and Angular. For the last 3+ years I have shipped and maintained the customer-facing web platforms of a fintech company: crypto exchange and FX brokerage portals that handle <b>sign-up and onboarding, 2FA-protected withdrawals, multi-method deposits and partner commission reporting</b> for global and Japanese users. Worked 2 years in a German-owned company <b>reporting directly to a German manager, communicating daily in English</b>. I use AI coding agents (Claude Code, Codex, MCP integrations) every day with clear guardrails: human review, security gates and team conventions. Focused on secure, reliable and accessible frontend engineering for financial products.</p>
+
+<h2><span><span class="hl">Exp</span>erience</span></h2>
+
+<div class="entry">
+  <div class="row"><span class="org">Blitz Labo (Cryptopie Labo Co., Ltd.)</span><span class="loc">Hanoi, Vietnam</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="date">Mar 2023 – Present</span></div>
+  <div class="ctx">Fintech company building <b>bitcastle</b>, a platform that combines a crypto exchange with MT4/MT5 FX trading, for global and Japanese markets. Agile/Scrum team working with PO, BA, designers (Figma), backend and QA.</div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">FX Trading Portal for the Japanese market &amp; shared monorepos</span><span class="date">2024 – Present</span></div>
+    <div class="stack">Next.js 14 (SSR) · React 18 · TypeScript · Nx monorepo · Redux Toolkit + Redux-Saga · MUI · Tailwind CSS · next-i18next · Storybook · Jest / Vitest</div>
+    <ul>
+      <li>Core frontend developer of the customer portal: <b>sign-up and email verification, account dashboard, MT4/MT5 trading-account management</b> (account types, leverage change, internal transfer) and account settings.</li>
+      <li>Built the <b>security flows</b>: mandatory 2FA re-setup when the authenticator is reset, 2FA before every withdrawal and forced password reset, keeping users safe without blocking normal navigation.</li>
+      <li>Delivered <b>deposit and withdrawal journeys for several payment methods</b> (bank transfer and e-wallets) with careful decimal handling (BigNumber.js) and clear validation and error states.</li>
+      <li>Built engagement features: a points and loyalty system, daily check-in, missions, campaigns and trading competitions, and the IB (Introducing Broker) referral program.</li>
+      <li>Built public pages (landing, market rates, economic calendar) with <b>SSR, SEO metadata and Japanese/English localisation</b>; contributed reusable components to the shared UI package used by several apps.</li>
+      <li>Wrote unit tests for business logic and fixed review findings before release in a multi-app Nx workspace (FX, admin control system and payment-hub apps).</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">bitcastle Exchange Web App</span><span class="date">2023 – Present</span></div>
+    <div class="stack">Nuxt 2 · Vue 2 · Vuex · SCSS · REST APIs · Jest · Husky</div>
+    <ul>
+      <li>Restructured the <b>user dashboard</b> (quick access, balances, P&amp;L formatting) and implemented the Earn wallet, withdrawal creation and the <b>fiat on-ramp deposit integration</b> (Onramper).</li>
+      <li>Built web views embedded in the mobile app and fixed MT5 account flows; maintained multi-language content, theming (light theme) and terms/agreement flows across the platform.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">FX Partner (IB) Portal &amp; Admin dashboard</span><span class="date">2023 – Present</span></div>
+    <div class="stack">Nuxt 2 · Vue 2 / Vue 3 · Vuex · ApexCharts · REST APIs</div>
+    <ul>
+      <li>Built the partner portal used by Introducing Brokers: <b>IB registration, referral links and codes, commission reports with date-range filters and charts</b>, VIP ranks, and auth routing with redirects.</li>
+      <li>Added IB commission charts and decimal and number formatting to the internal Vue 3 admin dashboard.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">AI-assisted delivery &amp; team contributions</span><span class="date">2025 – Present</span></div>
+    <ul>
+      <li>Co-authored the team's <b>AI-agent conventions</b> (AGENTS.md, per-app coding rules and Claude Code skills such as branch naming) so that AI agents follow the monorepo's architecture and Git workflow.</li>
+      <li>Run an AI-assisted workflow: <b>Figma MCP</b> for design-to-code, <b>Jira/Confluence MCP</b> for task breakdown and merge-request write-ups, two independent AI reviews (Claude + Codex) before merge, and a pre-push check that flags auth/payment changes. Every change still gets human review and no secrets are shared.</li>
+      <li>Interview Frontend candidates for the company (from developer up to FE Lead) and review teammates' merge requests.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="entry avoid">
+  <div class="row"><span class="org">VietkenTech</span><span class="loc">Hanoi, Vietnam</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
+  <div class="ctx">German-owned software company. Reported <b>directly to a German manager</b>; all specs, stand-ups, demos and code reviews were in <b>English</b>.</div>
+  <div class="stack">Vue.js · React · Stencil (Web Components) · TypeScript · SCSS · REST APIs · Git</div>
+  <ul>
+    <li>Built and maintained client web applications in <b>Vue.js and React</b>, turning requirements from the German side into working features with short feedback loops.</li>
+    <li>Built reusable, framework-agnostic <b>Web Components with Stencil</b>, so the same UI library could run inside both Vue and React applications.</li>
+    <li>Communicated directly in English with the manager and stakeholders: clarified requirements, estimated tasks, demoed progress and wrote technical notes.</li>
+  </ul>
+</div>
+
+<div class="entry avoid">
+  <div class="row"><span class="org">Vietnam Artificial Intelligence Academy (AI Academy VN)</span><span class="loc">Hanoi, Vietnam</span></div>
+  <div class="row"><span class="role">Frontend Developer (Angular)</span><span class="date">2018 – 2020</span></div>
+  <div class="stack">Angular · TypeScript · RxJS · HTML5 / SCSS · REST APIs</div>
+  <ul>
+    <li>Developed Angular web applications for the academy's internal products (private repositories): modules, services and reactive forms backed by RxJS and REST APIs.</li>
+    <li>Built responsive UI from design mock-ups and integrated REST APIs together with the backend team.</li>
+  </ul>
+</div>
+
+<h2 class="avoid"><span><span class="hl">Ski</span>lls</span></h2>
+<table class="skills avoid">
+  <tr><td class="k">Languages</td><td class="v">TypeScript, JavaScript (ES2022+), HTML5, CSS3 / SCSS</td></tr>
+  <tr><td class="k">Frameworks</td><td class="v">React 18, Next.js 14 (SSR / SSG), Vue 2 / 3, Nuxt 2, Angular, Stencil (Web Components)</td></tr>
+  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, RxJS, Axios / RESTful APIs, class-transformer, BigNumber.js</td></tr>
+  <tr><td class="k">UI &amp; Design</td><td class="v">MUI, Tailwind CSS, Emotion, Storybook, responsive design, Figma-to-code, i18n (JA / EN / VI)</td></tr>
+  <tr><td class="k">Quality &amp; Tooling</td><td class="v">Jest, Vitest, ESLint, Prettier, Husky, Nx monorepo, Docker, Git / GitLab merge-request flow</td></tr>
+  <tr><td class="k">Security</td><td class="v">2FA / OTP flows, forced password reset, input validation and sanitisation, secure handling of financial transactions</td></tr>
+  <tr><td class="k">AI-assisted Engineering</td><td class="v">Claude Code (custom skills, subagents, hooks), OpenAI Codex, MCP integrations (Figma, Jira / Confluence, Slack, Playwright), prompt and context engineering (AGENTS.md / CLAUDE.md), AI code review with human sign-off</td></tr>
+  <tr><td class="k">Ways of working</td><td class="v">Agile / Scrum, code review, working with PO / BA / Designer / Backend / QA, OOP</td></tr>
+  <tr><td class="k">Languages spoken</td><td class="v">Vietnamese (native), English (professional working proficiency)</td></tr>
+</table>
+
+<h2 class="avoid"><span><span class="hl">Edu</span>cation</span></h2>
+<div class="entry avoid">
+  <div class="row"><span class="org">Le Quy Don Technical University (Military Technical Academy)</span><span class="loc">Hanoi, Vietnam</span></div>
+  <div class="row"><span class="role">Engineer's Degree in Computer Science · Faculty of Information Technology</span><span class="date">Graduated 2021</span></div>
+</div>
+
+</body></html>

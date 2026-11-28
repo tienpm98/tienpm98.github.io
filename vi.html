@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Phạm Minh Tiến — Frontend Developer (React, Next.js, Vue, Angular)">
+<title>Phạm Minh Tiến — CV Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+@page { size: A4; margin: 13mm 15mm 12mm; }
+:root { --accent:#0395DE; --text:#333; --gray:#5d5d5d; --light:#999; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif; font-size:9.6pt; line-height:1.38; color:var(--text); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+header { text-align:center; margin-bottom:9pt; }
+.name { font-family:Roboto,sans-serif; font-size:29pt; line-height:1.05; letter-spacing:.5pt; }
+.name .first { font-weight:300; color:var(--gray); } .name .last { font-weight:700; color:#222; }
+.position { font-family:"Source Sans 3",sans-serif; font-variant:small-caps; letter-spacing:.8pt; color:var(--accent); font-size:10.5pt; margin-top:3pt; }
+.contact { font-size:8.8pt; color:var(--gray); margin-top:4pt; }
+.contact span+span::before { content:"|"; color:#bbb; margin:0 7pt; }
+h2 { font-family:Roboto,sans-serif; font-size:13.5pt; font-weight:700; color:#222; margin:11pt 0 5pt; display:flex; align-items:center; gap:7pt; break-after:avoid; }
+h2 .hl { color:var(--accent); } h2::after { content:""; flex:1; border-top:.9pt solid #aaa; }
+p.summary { margin:0; color:var(--gray); text-align:justify; }
+.entry { margin-bottom:7pt; }
+.row { display:flex; justify-content:space-between; align-items:baseline; gap:10pt; }
+.org { font-weight:700; font-size:10.6pt; color:#222; }
+.loc { font-style:italic; color:var(--accent); font-size:9pt; white-space:nowrap; }
+.role { font-variant:small-caps; color:var(--gray); font-size:9.6pt; letter-spacing:.3pt; }
+.date { font-style:italic; color:var(--light); font-size:8.8pt; white-space:nowrap; }
+.ctx { color:var(--gray); font-size:9pt; margin:1.5pt 0 2pt; }
+.proj { margin:4pt 0 0 0; break-inside:avoid; }
+.proj-title { font-weight:600; color:#222; font-size:9.6pt; }
+.stack { color:var(--accent); font-size:8.5pt; }
+ul { margin:1.5pt 0 0; padding-left:12pt; }
+li { margin:0 0 1.4pt; color:#444; }
+li::marker { color:var(--accent); }
+b { font-weight:600; color:#222; }
+table.skills { width:100%; border-collapse:collapse; }
+table.skills td { vertical-align:top; padding:1.6pt 0; }
+table.skills td.k { width:27%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
+table.skills td.v { color:#444; }
+.avoid { break-inside:avoid; }
+/* Small caps on Vietnamese diacritics produce mixed-case text for ATS; use plain case instead */
+.role, .position { font-variant: normal; letter-spacing: .2pt; }
+a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
+@media screen { body { max-width: 210mm; margin: 28px auto; padding: 0 18px; } }
+@media (max-width: 640px) { .name { font-size: 24pt; } .row { flex-wrap: wrap; gap: 2pt 10pt; } table.skills td { display: block; } table.skills td.k { text-align: left; width: auto; padding-top: 6pt; } }
+</style></head><body>
+
+<header>
+  <div class="name"><span class="first">Phạm Minh</span> <span class="last">Tiến</span></div>
+  <div class="position">Frontend Developer · React / Next.js · Vue / Nuxt · Angular · Phát triển phần mềm với AI</div>
+  <div class="contact"><span><a href="mailto:phaminhtien2424@gmail.com">phaminhtien2424@gmail.com</a></span><span><a href="https://github.com/tienpm98">github.com/tienpm98</a></span><span>Hà Nội</span><span><a href="index.html">English</a></span></div>
+</header>
+
+<h2><span><span class="hl">Giớ</span>i thiệu</span></h2>
+<p class="summary">Frontend Developer với <b>hơn 6 năm kinh nghiệm</b> xây dựng ứng dụng web chạy production bằng React, Next.js, Vue/Nuxt và Angular. Hơn 3 năm gần đây tôi phát triển và vận hành các nền tảng web cho khách hàng của một công ty fintech, gồm sàn giao dịch crypto và cổng giao dịch FX với các luồng <b>đăng ký tài khoản, rút tiền có xác thực 2 lớp (2FA), nạp tiền qua nhiều phương thức và báo cáo hoa hồng cho đối tác</b>, phục vụ người dùng quốc tế và Nhật Bản. Có 2 năm làm việc tại công ty Đức, <b>báo cáo trực tiếp cho quản lý người Đức và giao tiếp bằng tiếng Anh hằng ngày</b>. Sử dụng AI coding agent (Claude Code, Codex, MCP) trong công việc hằng ngày, luôn kèm review của người, kiểm soát bảo mật và quy ước chung của team. Định hướng xây dựng frontend an toàn, ổn định và dễ sử dụng cho các sản phẩm tài chính.</p>
+
+<h2><span><span class="hl">Kin</span>h nghiệm làm việc</span></h2>
+
+<div class="entry">
+  <div class="row"><span class="org">Blitz Labo (Công ty TNHH Cryptopie Labo)</span><span class="loc">Hà Nội</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="date">03/2023 – nay</span></div>
+  <div class="ctx">Công ty fintech phát triển <b>bitcastle</b>, nền tảng kết hợp sàn giao dịch crypto và giao dịch FX trên MT4/MT5 cho thị trường quốc tế và Nhật Bản. Làm việc theo Agile/Scrum cùng PO, BA, Designer (Figma), Backend và QA.</div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">Cổng giao dịch FX cho thị trường Nhật Bản &amp; các monorepo dùng chung</span><span class="date">2024 – nay</span></div>
+    <div class="stack">Next.js 14 (SSR) · React 18 · TypeScript · Nx monorepo · Redux Toolkit + Redux-Saga · MUI · Tailwind CSS · next-i18next · Storybook · Jest / Vitest</div>
+    <ul>
+      <li>Developer chính phía frontend của cổng khách hàng: <b>đăng ký và xác minh email, dashboard tài khoản, quản lý tài khoản giao dịch MT4/MT5</b> (loại tài khoản, đổi đòn bẩy, chuyển tiền nội bộ) và cài đặt tài khoản.</li>
+      <li>Xây dựng các <b>luồng bảo mật</b>: bắt buộc thiết lập lại 2FA khi authenticator bị reset, yêu cầu 2FA trước mỗi lần rút tiền, buộc đổi mật khẩu. Người dùng vẫn được bảo vệ mà không bị chặn các thao tác thông thường.</li>
+      <li>Phát triển <b>luồng nạp và rút tiền qua nhiều phương thức thanh toán</b> (chuyển khoản ngân hàng, ví điện tử), xử lý số thập phân chính xác bằng BigNumber.js, validate và hiển thị lỗi rõ ràng.</li>
+      <li>Làm các tính năng tăng tương tác: hệ thống điểm thưởng, điểm danh hằng ngày, nhiệm vụ, chiến dịch khuyến mãi, cuộc thi giao dịch và chương trình giới thiệu IB (Introducing Broker).</li>
+      <li>Xây dựng các trang public (landing, tỷ giá thị trường, lịch kinh tế) với <b>SSR, SEO và đa ngôn ngữ Nhật/Anh</b>; đóng góp component vào thư viện UI dùng chung cho nhiều app.</li>
+      <li>Viết unit test cho logic nghiệp vụ và xử lý góp ý review trước khi release trong Nx workspace nhiều app (FX, hệ thống quản trị, payment hub).</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">bitcastle Exchange Web App</span><span class="date">2023 – nay</span></div>
+    <div class="stack">Nuxt 2 · Vue 2 · Vuex · SCSS · REST API · Jest · Husky</div>
+    <ul>
+      <li>Thiết kế lại <b>dashboard người dùng</b> (truy cập nhanh, số dư, định dạng lãi/lỗ), làm ví Earn, luồng tạo lệnh rút và <b>tích hợp nạp tiền pháp định qua Onramper</b>.</li>
+      <li>Xây dựng các web view nhúng trong mobile app và sửa các luồng tài khoản MT5; duy trì nội dung đa ngôn ngữ, giao diện sáng (light theme) và luồng điều khoản/thỏa thuận trên toàn nền tảng.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">Cổng đối tác IB &amp; trang quản trị</span><span class="date">2023 – nay</span></div>
+    <div class="stack">Nuxt 2 · Vue 2 / Vue 3 · Vuex · ApexCharts · REST API</div>
+    <ul>
+      <li>Xây dựng cổng dành cho đối tác IB: <b>đăng ký IB, link và mã giới thiệu, báo cáo hoa hồng có bộ lọc theo thời gian và biểu đồ</b>, hạng VIP, điều hướng xác thực.</li>
+      <li>Bổ sung biểu đồ hoa hồng IB và định dạng số, số thập phân cho trang quản trị nội bộ (Vue 3).</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="row"><span class="proj-title">Ứng dụng AI trong phát triển &amp; đóng góp cho team</span><span class="date">2025 – nay</span></div>
+    <ul>
+      <li>Đồng tác giả bộ <b>quy ước cho AI agent</b> của team (AGENTS.md, quy tắc code theo từng app, các Claude Code skill như quy tắc đặt tên branch) để AI agent viết code đúng kiến trúc monorepo và Git workflow.</li>
+      <li>Xây dựng quy trình làm việc với AI: <b>Figma MCP</b> để chuyển thiết kế thành code, <b>Jira/Confluence MCP</b> để chia task và viết mô tả merge request, hai AI review độc lập (Claude + Codex) trước khi merge, kiểm tra trước khi push để cảnh báo thay đổi liên quan xác thực và thanh toán. Mọi thay đổi vẫn do người review và không chia sẻ thông tin bí mật cho AI.</li>
+      <li>Tham gia phỏng vấn ứng viên Frontend cho công ty (từ Developer đến FE Lead) và review merge request của đồng nghiệp.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="entry avoid">
+  <div class="row"><span class="org">VietkenTech</span><span class="loc">Hà Nội</span></div>
+  <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
+  <div class="ctx">Công ty phần mềm vốn Đức. <b>Báo cáo trực tiếp cho quản lý người Đức</b>; toàn bộ tài liệu yêu cầu, họp daily, demo và code review đều bằng <b>tiếng Anh</b>.</div>
+  <div class="stack">Vue.js · React · Stencil (Web Components) · TypeScript · SCSS · REST API · Git</div>
+  <ul>
+    <li>Phát triển và bảo trì ứng dụng web cho khách hàng bằng <b>Vue.js và React</b>, chuyển yêu cầu từ phía Đức thành tính năng hoàn chỉnh với vòng phản hồi ngắn.</li>
+    <li>Xây dựng <b>Web Components bằng Stencil</b>, không phụ thuộc framework, để cùng một thư viện UI chạy được trong cả ứng dụng Vue và React.</li>
+    <li>Trao đổi trực tiếp bằng tiếng Anh với quản lý và các bên liên quan: làm rõ yêu cầu, ước lượng task, demo tiến độ và viết tài liệu kỹ thuật.</li>
+  </ul>
+</div>
+
+<div class="entry avoid">
+  <div class="row"><span class="org">Viện Trí tuệ Nhân tạo Việt Nam (AI Academy VN)</span><span class="loc">Hà Nội</span></div>
+  <div class="row"><span class="role">Frontend Developer (Angular)</span><span class="date">2018 – 2020</span></div>
+  <div class="stack">Angular · TypeScript · RxJS · HTML5 / SCSS · REST API</div>
+  <ul>
+    <li>Phát triển các ứng dụng web Angular cho sản phẩm nội bộ của Viện (repository private): module, service, reactive form với RxJS và REST API.</li>
+    <li>Dựng giao diện responsive từ bản thiết kế và tích hợp REST API cùng team backend.</li>
+  </ul>
+</div>
+
+<h2 class="avoid"><span><span class="hl">Kỹ </span>năng</span></h2>
+<table class="skills avoid">
+  <tr><td class="k">Ngôn ngữ lập trình</td><td class="v">TypeScript, JavaScript (ES2022+), HTML5, CSS3 / SCSS</td></tr>
+  <tr><td class="k">Framework</td><td class="v">React 18, Next.js 14 (SSR / SSG), Vue 2 / 3, Nuxt 2, Angular, Stencil (Web Components)</td></tr>
+  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, RxJS, Axios / RESTful API, class-transformer, BigNumber.js</td></tr>
+  <tr><td class="k">UI &amp; Thiết kế</td><td class="v">MUI, Tailwind CSS, Emotion, Storybook, responsive, chuyển Figma thành code, đa ngôn ngữ (JA / EN / VI)</td></tr>
+  <tr><td class="k">Chất lượng &amp; Công cụ</td><td class="v">Jest, Vitest, ESLint, Prettier, Husky, Nx monorepo, Docker, Git / GitLab merge request</td></tr>
+  <tr><td class="k">Bảo mật</td><td class="v">Luồng 2FA / OTP, buộc đổi mật khẩu, validate và sanitize dữ liệu đầu vào, xử lý an toàn giao dịch tài chính</td></tr>
+  <tr><td class="k">Phát triển với AI</td><td class="v">Claude Code (custom skill, subagent, hook), OpenAI Codex, tích hợp MCP (Figma, Jira / Confluence, Slack, Playwright), prompt và context engineering (AGENTS.md / CLAUDE.md), AI code review có người duyệt</td></tr>
+  <tr><td class="k">Cách làm việc</td><td class="v">Agile / Scrum, code review, phối hợp với PO / BA / Designer / Backend / QA, OOP</td></tr>
+  <tr><td class="k">Ngoại ngữ</td><td class="v">Tiếng Anh: giao tiếp và làm việc chuyên môn</td></tr>
+</table>
+
+<h2 class="avoid"><span><span class="hl">Học</span> vấn</span></h2>
+<div class="entry avoid">
+  <div class="row"><span class="org">Học viện Kỹ thuật Quân sự</span><span class="loc">Hà Nội</span></div>
+  <div class="row"><span class="role">Kỹ sư Khoa học Máy tính · Khoa Công nghệ Thông tin</span><span class="date">Tốt nghiệp 2021</span></div>
+</div>
+
+</body></html>
