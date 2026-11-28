@@ -41,6 +41,7 @@ table.skills td.v { color:#444; }
 a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
 @media screen { body { max-width: 210mm; margin: 28px auto; padding: 0 18px; } }
 @media (max-width: 640px) { .name { font-size: 24pt; } .row { flex-wrap: wrap; gap: 2pt 10pt; } table.skills td { display: block; } table.skills td.k { text-align: left; width: auto; padding-top: 6pt; } }
+a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover { text-decoration:underline; }
 </style></head><body>
 
 <header>
@@ -56,69 +57,72 @@ a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
 
 <div class="entry">
   <div class="row"><span class="org">Blitz Labo (Công ty TNHH Cryptopie Labo)</span><span class="loc">Hà Nội</span></div>
-  <div class="row"><span class="role">Frontend Developer</span><span class="date">03/2023 – nay</span></div>
-  <div class="ctx">Công ty fintech phát triển <b>bitcastle</b>, nền tảng kết hợp sàn giao dịch crypto và giao dịch FX trên MT4/MT5 cho thị trường quốc tế và Nhật Bản. Làm việc theo Agile/Scrum cùng PO, BA, Designer (Figma), Backend và QA.</div>
+  <div class="row"><span class="role">Lập trình viên Frontend</span><span class="date">03/2023 – nay</span></div>
+  <div class="ctx">Công ty fintech phát triển <b>bitcastle</b> (<a class="lk" href="https://bitcastle.io">bitcastle.io</a>): sàn giao dịch crypto spot/futures, Earn và giao dịch FX MT4/MT5 trong cùng một tài khoản, cho người dùng toàn cầu và Nhật Bản. Làm việc theo Agile/Scrum cùng PO, BA, designer (Figma), backend và QA.</div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">Cổng giao dịch FX cho thị trường Nhật Bản &amp; các monorepo dùng chung</span><span class="date">2024 – nay</span></div>
-    <div class="stack">Next.js 14 (SSR) · React 18 · TypeScript · Nx monorepo · Redux Toolkit + Redux-Saga · MUI · Tailwind CSS · next-i18next · Storybook · Jest / Vitest</div>
+    <div class="row"><span class="proj-title">bitcastle Exchange Web App · <a class="lk" href="https://bitcastle.io/en">bitcastle.io</a></span><span class="date">2023 – nay</span></div>
+    <div class="stack">Nuxt 2 (SSR) · Vue 2 · Vuex · SCSS · REST API · i18n (EN/JA/VI) · Jest · Husky</div>
     <ul>
-      <li>Developer chính phía frontend của cổng khách hàng: <b>đăng ký và xác minh email, dashboard tài khoản, quản lý tài khoản giao dịch MT4/MT5</b> (loại tài khoản, đổi đòn bẩy, chuyển tiền nội bộ) và cài đặt tài khoản.</li>
-      <li>Xây dựng các <b>luồng bảo mật</b>: bắt buộc thiết lập lại 2FA khi authenticator bị reset, yêu cầu 2FA trước mỗi lần rút tiền, buộc đổi mật khẩu. Người dùng vẫn được bảo vệ mà không bị chặn các thao tác thông thường.</li>
-      <li>Phát triển <b>luồng nạp và rút tiền qua nhiều phương thức thanh toán</b> (chuyển khoản ngân hàng, ví điện tử), xử lý số thập phân chính xác bằng BigNumber.js, validate và hiển thị lỗi rõ ràng.</li>
-      <li>Làm các tính năng tăng tương tác: hệ thống điểm thưởng, điểm danh hằng ngày, nhiệm vụ, chiến dịch khuyến mãi, cuộc thi giao dịch và chương trình giới thiệu IB (Introducing Broker).</li>
-      <li>Xây dựng các trang public (landing, tỷ giá thị trường, lịch kinh tế) với <b>SSR, SEO và đa ngôn ngữ Nhật/Anh</b>; đóng góp component vào thư viện UI dùng chung cho nhiều app.</li>
-      <li>Viết unit test cho logic nghiệp vụ và xử lý góp ý review trước khi release trong Nx workspace nhiều app (FX, hệ thống quản trị, payment hub).</li>
+      <li><b>Khu giao dịch MT5/MT4</b> (mảng tôi làm nhiều nhất): trang loại tài khoản và spread, luồng mở tài khoản (đòn bẩy, mật khẩu giao dịch), ví MT5 có credit, nạp / rút / chuyển nội bộ giữa sàn và MT5, tích hợp <b>MT4/MT5 Web Trader</b> (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>).</li>
+      <li><b>Thanh toán: tích hợp 5 cổng</b>: Onramper và AlchemyPay mua crypto bằng thẻ (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), ví điện tử Sticpay và chuyển khoản ngân hàng JPY; nạp/rút fiat đa tiền tệ, kiểm tra phí, hạn mức min/max và tính toán số thập phân chính xác.</li>
+      <li><b>Earn</b> (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>): ví Earn trên dashboard và trang tổng quan, đăng ký gói, bảng rút sớm và xuất lịch sử lệnh. Với futures: tỷ lệ ký quỹ, vị thế cross, chuyển tiền sang futures ngay trên trang giao dịch.</li>
+      <li><b>Bảo mật</b>: bắt buộc đổi mật khẩu và cài lại 2FA trên toàn nền tảng, xác thực 2FA trước mọi lệnh rút (kể cả MT5).</li>
+      <li><b>Web view cho app di động</b> (nạp/rút fiat, ví MT5), trang tải app có mã QR trên header (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), landing page campaign/IB cho thị trường Nhật có gắn GA và tracking chuyển đổi quảng cáo.</li>
     </ul>
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">bitcastle Exchange Web App</span><span class="date">2023 – nay</span></div>
-    <div class="stack">Nuxt 2 · Vue 2 · Vuex · SCSS · REST API · Jest · Husky</div>
+    <div class="row"><span class="proj-title">Cổng giao dịch FX cho thị trường Nhật · <a class="lk" href="https://bitcastle.io/ja/fx/">bitcastle.io/ja/fx</a></span><span class="date">2024 – nay</span></div>
+    <div class="stack">Next.js 14 (SSR) · React 18 · TypeScript · Nx monorepo · Redux Toolkit + Redux-Saga · MUI · Tailwind CSS · next-i18next · Jest · e2e test</div>
     <ul>
-      <li>Thiết kế lại <b>dashboard người dùng</b> (truy cập nhanh, số dư, định dạng lãi/lỗ), làm ví Earn, luồng tạo lệnh rút và <b>tích hợp nạp tiền pháp định qua Onramper</b>.</li>
-      <li>Xây dựng các web view nhúng trong mobile app và sửa các luồng tài khoản MT5; duy trì nội dung đa ngôn ngữ, giao diện sáng (light theme) và luồng điều khoản/thỏa thuận trên toàn nền tảng.</li>
+      <li><b>Hệ thống điểm thưởng</b> (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>): các màn tổng quan, phần thưởng, đổi điểm và lịch sử; web view Point Guide deep-link vào app di động; popup giới thiệu tính năng trước khi nhận login bonus.</li>
+      <li><b>Quick Register</b>, luồng đăng ký mới do backend bật/tắt: đếm ngược theo rate limit rồi mở lại nút gửi/gửi lại, tách riêng luồng đăng ký cũ. Ngoài ra làm xác thực email, các trang loại tài khoản (<a class="lk" href="https://bitcastle.io/ja/fx/account-type">/account-type</a>), spread và hướng dẫn giao dịch.</li>
+      <li><b>Nạp &amp; rút tiền</b>: phương thức rút Peska (phí và min/max lấy từ API), thẻ Sticpay và chuyển khoản, nút cộng nhanh số tiền; 2FA trước khi rút, bắt buộc cài lại 2FA và đổi mật khẩu.</li>
+      <li><b>Tương tác người dùng</b>: campaign và giải đấu giao dịch, landing page “Emperor” (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), thông báo có chế độ khách, đăng ký IB affiliate. Làm trang tỷ giá thị trường và lịch kinh tế kèm component test và e2e test, sanitize HTML từ CMS.</li>
+      <li><b>Monorepo dùng chung</b>: app đầu tư PAMM MACS / MACS-AI (danh mục đầu tư, thêm/rút vốn, lệnh, lịch sử giao dịch, i18n theo mã lỗi); các package UI, auth, i18n dùng chung.</li>
     </ul>
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">Cổng đối tác IB &amp; trang quản trị</span><span class="date">2023 – nay</span></div>
+    <div class="row"><span class="proj-title">Cổng đối tác FX (IB) · <a class="lk" href="https://fxpartner.bitcastle.io/ja">fxpartner.bitcastle.io</a></span><span class="date">2023 – nay</span></div>
     <div class="stack">Nuxt 2 · Vue 2 / Vue 3 · Vuex · ApexCharts · REST API</div>
     <ul>
-      <li>Xây dựng cổng dành cho đối tác IB: <b>đăng ký IB, link và mã giới thiệu, báo cáo hoa hồng có bộ lọc theo thời gian và biểu đồ</b>, hạng VIP, điều hướng xác thực.</li>
-      <li>Bổ sung biểu đồ hoa hồng IB và định dạng số, số thập phân cho trang quản trị nội bộ (Vue 3).</li>
+      <li>Cổng cho Introducing Broker: <b>cấu trúc IB đa cấp</b> (cây sub-IB), <b>công cụ mô phỏng hoa hồng</b>, báo cáo danh sách khách hàng, lịch sử thưởng có lọc theo campaign và xuất CSV, link giới thiệu có tracking, hạng IB, campaign khuyến mãi và OTP qua email.</li>
+      <li>Thêm biểu đồ hoa hồng IB và định dạng số thập phân cho trang admin nội bộ (Vue 3).</li>
     </ul>
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">Ứng dụng AI trong phát triển &amp; đóng góp cho team</span><span class="date">2025 – nay</span></div>
+    <div class="row"><span class="proj-title">Phát triển với AI &amp; đóng góp cho team</span><span class="date">2025 – nay</span></div>
     <ul>
-      <li>Đồng tác giả bộ <b>quy ước cho AI agent</b> của team (AGENTS.md, quy tắc code theo từng app, các Claude Code skill như quy tắc đặt tên branch) để AI agent viết code đúng kiến trúc monorepo và Git workflow.</li>
-      <li>Xây dựng quy trình làm việc với AI: <b>Figma MCP</b> để chuyển thiết kế thành code, <b>Jira/Confluence MCP</b> để chia task và viết mô tả merge request, hai AI review độc lập (Claude + Codex) trước khi merge, kiểm tra trước khi push để cảnh báo thay đổi liên quan xác thực và thanh toán. Mọi thay đổi vẫn do người review và không chia sẻ thông tin bí mật cho AI.</li>
-      <li>Tham gia phỏng vấn ứng viên Frontend cho công ty (từ Developer đến FE Lead) và review merge request của đồng nghiệp.</li>
+      <li>Đồng soạn <b>quy chuẩn cho AI agent</b> của team (AGENTS.md, quy tắc code theo từng app, Claude Code skill) để agent tuân thủ kiến trúc monorepo và quy trình Git.</li>
+      <li>Dùng <b>Figma MCP</b> để chuyển thiết kế thành code, <b>Jira/Confluence MCP</b> để chia task; mỗi thay đổi qua 2 lượt AI review độc lập (Claude + Codex) trước khi merge và qua bước chặn khi push nếu đụng auth/thanh toán; luôn có người review cuối.</li>
+      <li>Phỏng vấn ứng viên Frontend (từ developer đến FE Lead) và review merge request của đồng đội.</li>
     </ul>
   </div>
 </div>
 
 <div class="entry avoid">
   <div class="row"><span class="org">VietkenTech</span><span class="loc">Hà Nội</span></div>
-  <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
-  <div class="ctx">Công ty phần mềm vốn Đức. <b>Báo cáo trực tiếp cho quản lý người Đức</b>; toàn bộ tài liệu yêu cầu, họp daily, demo và code review đều bằng <b>tiếng Anh</b>.</div>
-  <div class="stack">Vue.js · React · Stencil (Web Components) · TypeScript · SCSS · REST API · Git</div>
+  <div class="row"><span class="role">Lập trình viên Frontend</span><span class="date">2020 – 2022</span></div>
+  <div class="ctx">Công ty outsourcing vốn Đức. Báo cáo <b>trực tiếp cho quản lý người Đức</b>; spec, stand-up, demo và code review đều bằng <b>tiếng Anh</b>, nhiều khi trao đổi trực tiếp với kỹ sư phía khách hàng.</div>
+  <div class="stack">Vue.js · React · Next.js · Stencil (Web Components) · TypeScript · D3.js · DatoCMS · styled-components · SCSS</div>
   <ul>
-    <li>Phát triển và bảo trì ứng dụng web cho khách hàng bằng <b>Vue.js và React</b>, chuyển yêu cầu từ phía Đức thành tính năng hoàn chỉnh với vòng phản hồi ngắn.</li>
-    <li>Xây dựng <b>Web Components bằng Stencil</b>, không phụ thuộc framework, để cùng một thư viện UI chạy được trong cả ứng dụng Vue và React.</li>
-    <li>Trao đổi trực tiếp bằng tiếng Anh với quản lý và các bên liên quan: làm rõ yêu cầu, ước lượng task, demo tiến độ và viết tài liệu kỹ thuật.</li>
+    <li><b>Compado</b> (công ty ad-tech ở Berlin, <a class="lk" href="https://compado.com">compado.com</a>): viết lại các landing page so sánh sản phẩm từ Vue 2 sang <b>Stencil Web Components</b>: thẻ đánh giá và ưu/nhược điểm, bảng so sánh đối tác, bộ câu hỏi dẫn dắt, overlay khi rời trang, lazy-load ảnh. Code được kỹ sư của Compado trực tiếp review.</li>
+    <li><b>V2X Magazine</b>: trang tạp chí và podcast dùng <b>Next.js + DatoCMS</b>, gồm bài nổi bật, trang bài viết, mục “gợi ý cho bạn”, trình phát podcast với carousel, đăng ký newsletter, bố cục quảng cáo và breadcrumbs (SSG, có preview từ CMS).</li>
+    <li><b>Neimu CMS</b>: dashboard phân tích bằng <b>React + D3</b> với biểu đồ doanh thu, trạng thái, radar, multi-donut, cấu hình webpack riêng.</li>
+    <li><b>Web app đặt lịch sự kiện</b> (event booking) cho một doanh nghiệp Đức.</li>
   </ul>
 </div>
 
 <div class="entry avoid">
-  <div class="row"><span class="org">Viện Trí tuệ Nhân tạo Việt Nam (AI Academy VN)</span><span class="loc">Hà Nội</span></div>
-  <div class="row"><span class="role">Frontend Developer (Angular)</span><span class="date">2018 – 2020</span></div>
-  <div class="stack">Angular · TypeScript · RxJS · HTML5 / SCSS · REST API</div>
+  <div class="row"><span class="org">Viện Trí tuệ Nhân tạo Việt Nam (AIA) · <a class="lk" href="https://aiacademy.edu.vn">aiacademy.edu.vn</a></span><span class="loc">Hà Nội</span></div>
+  <div class="row"><span class="role">Lập trình viên Frontend (Angular)</span><span class="date">2018 – 2020</span></div>
+  <div class="stack">Angular · TypeScript · RxJS · Reactive Forms · HTML5 / SCSS · REST API</div>
   <ul>
-    <li>Phát triển các ứng dụng web Angular cho sản phẩm nội bộ của Viện (repository private): module, service, reactive form với RxJS và REST API.</li>
-    <li>Dựng giao diện responsive từ bản thiết kế và tích hợp REST API cùng team backend.</li>
+    <li>Xây dựng frontend Angular cho các sản phẩm AI của Viện: <a class="lk" href="https://aiacademy.edu.vn/product/he-thong-phan-tich-thong-tin-tren-mang-sca">SCA</a> (phân tích thông tin trên mạng đa ngôn ngữ), <a class="lk" href="https://aiacademy.edu.vn/product/giai-phap-so-hoa-du-lieu-ung-dung-cong-nghe-ai-ocr">AI-OCR</a> số hoá tài liệu và <a class="lk" href="https://aiacademy.edu.vn/product/phan-mem-nextco">NEXTCO</a> (tự động hoá hồ sơ C/O).</li>
+    <li>Làm dashboard, bảng dữ liệu, form với RxJS và REST API; dựng UI responsive từ thiết kế, phối hợp với team AI/backend.</li>
   </ul>
 </div>
 

@@ -39,6 +39,7 @@ table.skills td.v { color:#444; }
 a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
 @media screen { body { max-width: 210mm; margin: 28px auto; padding: 0 18px; } }
 @media (max-width: 640px) { .name { font-size: 24pt; } .row { flex-wrap: wrap; gap: 2pt 10pt; } table.skills td { display: block; } table.skills td.k { text-align: left; width: auto; padding-top: 6pt; } }
+a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover { text-decoration:underline; }
 </style></head><body>
 
 <header>
@@ -55,45 +56,47 @@ a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
 <div class="entry">
   <div class="row"><span class="org">Blitz Labo (Cryptopie Labo Co., Ltd.)</span><span class="loc">Hanoi, Vietnam</span></div>
   <div class="row"><span class="role">Frontend Developer</span><span class="date">Mar 2023 – Present</span></div>
-  <div class="ctx">Fintech company building <b>bitcastle</b>, a platform that combines a crypto exchange with MT4/MT5 FX trading, for global and Japanese markets. Agile/Scrum team working with PO, BA, designers (Figma), backend and QA.</div>
+  <div class="ctx">Fintech company building <b>bitcastle</b> (<a class="lk" href="https://bitcastle.io">bitcastle.io</a>): crypto spot/futures exchange, Earn and MT4/MT5 FX trading in one account, for global and Japanese users. Agile/Scrum team with PO, BA, designers (Figma), backend and QA.</div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">FX Trading Portal for the Japanese market &amp; shared monorepos</span><span class="date">2024 – Present</span></div>
-    <div class="stack">Next.js 14 (SSR) · React 18 · TypeScript · Nx monorepo · Redux Toolkit + Redux-Saga · MUI · Tailwind CSS · next-i18next · Storybook · Jest / Vitest</div>
+    <div class="row"><span class="proj-title">bitcastle Exchange Web App · <a class="lk" href="https://bitcastle.io/en">bitcastle.io</a></span><span class="date">2023 – Present</span></div>
+    <div class="stack">Nuxt 2 (SSR) · Vue 2 · Vuex · SCSS · REST APIs · i18n (EN/JA/VI) · Jest · Husky</div>
     <ul>
-      <li>Core frontend developer of the customer portal: <b>sign-up and email verification, account dashboard, MT4/MT5 trading-account management</b> (account types, leverage change, internal transfer) and account settings.</li>
-      <li>Built the <b>security flows</b>: mandatory 2FA re-setup when the authenticator is reset, 2FA before every withdrawal and forced password reset, keeping users safe without blocking normal navigation.</li>
-      <li>Delivered <b>deposit and withdrawal journeys for several payment methods</b> (bank transfer and e-wallets) with careful decimal handling (BigNumber.js) and clear validation and error states.</li>
-      <li>Built engagement features: a points and loyalty system, daily check-in, missions, campaigns and trading competitions, and the IB (Introducing Broker) referral program.</li>
-      <li>Built public pages (landing, market rates, economic calendar) with <b>SSR, SEO metadata and Japanese/English localisation</b>; contributed reusable components to the shared UI package used by several apps.</li>
-      <li>Wrote unit tests for business logic and fixed review findings before release in a multi-app Nx workspace (FX, admin control system and payment-hub apps).</li>
+      <li><b>MT5/MT4 trading hub</b>, my largest area: account-type and spread pages, open-account flow (leverage, trading password), MT5 wallet with credit, deposit / withdraw / internal transfer between the exchange and MT5, and the <b>MT4/MT5 Web Trader</b> (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>).</li>
+      <li><b>Payments: integrated 5 providers</b>: Onramper and AlchemyPay card on-ramps (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), Sticpay e-wallet and JPY bank transfer, plus multi-currency fiat deposit/withdraw with fee, min/max and decimal-safe validation.</li>
+      <li><b>Earn</b> (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>): Earn wallet on the dashboard and overview, subscriptions, early-redeem position table and order-history export; futures margin ratio, cross positions and transfer-to-futures from the trade page.</li>
+      <li><b>Security</b>: platform-wide forced password reset and mandatory 2FA re-setup, and 2FA before every withdrawal (incl. MT5).</li>
+      <li><b>Mobile-app web views</b> (fiat deposit/withdraw, MT5 wallet), the download-app page with QR in the header (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), and Japanese campaign/IB landing pages with GA and ad-conversion tracking.</li>
     </ul>
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">bitcastle Exchange Web App</span><span class="date">2023 – Present</span></div>
-    <div class="stack">Nuxt 2 · Vue 2 · Vuex · SCSS · REST APIs · Jest · Husky</div>
+    <div class="row"><span class="proj-title">FX Trading Portal for Japan · <a class="lk" href="https://bitcastle.io/ja/fx/">bitcastle.io/ja/fx</a></span><span class="date">2024 – Present</span></div>
+    <div class="stack">Next.js 14 (SSR) · React 18 · TypeScript · Nx monorepo · Redux Toolkit + Redux-Saga · MUI · Tailwind CSS · next-i18next · Jest · e2e tests</div>
     <ul>
-      <li>Restructured the <b>user dashboard</b> (quick access, balances, P&amp;L formatting) and implemented the Earn wallet, withdrawal creation and the <b>fiat on-ramp deposit integration</b> (Onramper).</li>
-      <li>Built web views embedded in the mobile app and fixed MT5 account flows; maintained multi-language content, theming (light theme) and terms/agreement flows across the platform.</li>
+      <li><b>Points &amp; rewards system</b> (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>): overview, rewards, redeem and history screens, a Point Guide web view that deep-links into the mobile app, and a feature-intro popup before the login bonus.</li>
+      <li><b>Quick Register</b>, the new sign-up flow chosen by a backend setting: countdown that unlocks submit/resend when the rate limit ends, with the legacy flow kept isolated. Also built email confirmation, account types (<a class="lk" href="https://bitcastle.io/ja/fx/account-type">/account-type</a>), spread and trading-guide pages.</li>
+      <li><b>Deposit &amp; withdrawal</b>: Peska withdraw method (fee and min/max from the API), Sticpay and bank-transfer cards, quick-add amount buttons; 2FA before withdrawal, mandatory 2FA re-setup and forced password reset.</li>
+      <li><b>Engagement</b>: campaigns and trading competitions, the “Emperor” landing page (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, IB affiliate sign-up. Built market-rates and economic-calendar pages with component and e2e tests, and sanitised CMS HTML.</li>
+      <li><b>Shared monorepo</b>: MACS / MACS-AI PAMM investment apps (investments, add/withdraw, orders, transaction history, error-code i18n), and shared UI, auth and i18n packages.</li>
     </ul>
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">FX Partner (IB) Portal &amp; Admin dashboard</span><span class="date">2023 – Present</span></div>
+    <div class="row"><span class="proj-title">FX Partner (IB) Portal · <a class="lk" href="https://fxpartner.bitcastle.io/ja">fxpartner.bitcastle.io</a></span><span class="date">2023 – Present</span></div>
     <div class="stack">Nuxt 2 · Vue 2 / Vue 3 · Vuex · ApexCharts · REST APIs</div>
     <ul>
-      <li>Built the partner portal used by Introducing Brokers: <b>IB registration, referral links and codes, commission reports with date-range filters and charts</b>, VIP ranks, and auth routing with redirects.</li>
-      <li>Added IB commission charts and decimal and number formatting to the internal Vue 3 admin dashboard.</li>
+      <li>Portal for Introducing Brokers: <b>multi-level IB structure</b> (sub-IB tree), <b>commission simulator</b>, client-list report, reward history with campaign filter and CSV export, referral links with tracking, IB ranks / tier list, promo campaigns and email OTP.</li>
+      <li>Added IB commission charts and decimal formatting to the internal Vue 3 admin dashboard.</li>
     </ul>
   </div>
 
   <div class="proj">
     <div class="row"><span class="proj-title">AI-assisted delivery &amp; team contributions</span><span class="date">2025 – Present</span></div>
     <ul>
-      <li>Co-authored the team's <b>AI-agent conventions</b> (AGENTS.md, per-app coding rules and Claude Code skills such as branch naming) so that AI agents follow the monorepo's architecture and Git workflow.</li>
-      <li>Run an AI-assisted workflow: <b>Figma MCP</b> for design-to-code, <b>Jira/Confluence MCP</b> for task breakdown and merge-request write-ups, two independent AI reviews (Claude + Codex) before merge, and a pre-push check that flags auth/payment changes. Every change still gets human review and no secrets are shared.</li>
-      <li>Interview Frontend candidates for the company (from developer up to FE Lead) and review teammates' merge requests.</li>
+      <li>Co-authored the team's <b>AI-agent conventions</b> (AGENTS.md, per-app coding rules, Claude Code skills) so that agents follow the monorepo's architecture and Git workflow.</li>
+      <li><b>Figma MCP</b> for design-to-code, <b>Jira/Confluence MCP</b> for task breakdown, two independent AI reviews (Claude + Codex) before merge and a pre-push gate on auth/payment changes, always with human review.</li>
+      <li>Interview Frontend candidates (developer to FE Lead) and review teammates' merge requests.</li>
     </ul>
   </div>
 </div>
@@ -101,22 +104,23 @@ a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
 <div class="entry avoid">
   <div class="row"><span class="org">VietkenTech</span><span class="loc">Hanoi, Vietnam</span></div>
   <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
-  <div class="ctx">German-owned software company. Reported <b>directly to a German manager</b>; all specs, stand-ups, demos and code reviews were in <b>English</b>.</div>
-  <div class="stack">Vue.js · React · Stencil (Web Components) · TypeScript · SCSS · REST APIs · Git</div>
+  <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>; specs, stand-ups, demos and code reviews were all in <b>English</b>, often directly with the clients' engineers.</div>
+  <div class="stack">Vue.js · React · Next.js · Stencil (Web Components) · TypeScript · D3.js · DatoCMS · styled-components · SCSS</div>
   <ul>
-    <li>Built and maintained client web applications in <b>Vue.js and React</b>, turning requirements from the German side into working features with short feedback loops.</li>
-    <li>Built reusable, framework-agnostic <b>Web Components with Stencil</b>, so the same UI library could run inside both Vue and React applications.</li>
-    <li>Communicated directly in English with the manager and stakeholders: clarified requirements, estimated tasks, demoed progress and wrote technical notes.</li>
+    <li><b>Compado</b> (Berlin ad-tech, <a class="lk" href="https://compado.com">compado.com</a>): rebuilt their comparison landing pages from Vue 2 as <b>Stencil Web Components</b>: rating and pro/con cards, partner comparison rows, a questionnaire funnel, an exit-intent overlay and lazy-loaded images. Code was reviewed by Compado's own engineer.</li>
+    <li><b>V2X Magazine</b>: <b>Next.js + DatoCMS</b> editorial and podcast site with highlights, article pages, “recommended for you”, a podcast player with carousels, newsletter sign-up, ad layouts and breadcrumbs (SSG with CMS preview).</li>
+    <li><b>Neimu CMS</b>: <b>React + D3</b> analytics dashboard with revenue, status, radar and multi-donut charts, on a custom webpack setup.</li>
+    <li><b>Event booking web app</b> for a German business client.</li>
   </ul>
 </div>
 
 <div class="entry avoid">
-  <div class="row"><span class="org">Vietnam Artificial Intelligence Academy (AI Academy VN)</span><span class="loc">Hanoi, Vietnam</span></div>
+  <div class="row"><span class="org">Vietnam Artificial Intelligence Academy (AIA) · <a class="lk" href="https://aiacademy.edu.vn">aiacademy.edu.vn</a></span><span class="loc">Hanoi, Vietnam</span></div>
   <div class="row"><span class="role">Frontend Developer (Angular)</span><span class="date">2018 – 2020</span></div>
-  <div class="stack">Angular · TypeScript · RxJS · HTML5 / SCSS · REST APIs</div>
+  <div class="stack">Angular · TypeScript · RxJS · Reactive Forms · HTML5 / SCSS · REST APIs</div>
   <ul>
-    <li>Developed Angular web applications for the academy's internal products (private repositories): modules, services and reactive forms backed by RxJS and REST APIs.</li>
-    <li>Built responsive UI from design mock-ups and integrated REST APIs together with the backend team.</li>
+    <li>Built Angular frontends for the institute's AI products: <a class="lk" href="https://aiacademy.edu.vn/product/he-thong-phan-tich-thong-tin-tren-mang-sca">SCA</a> (multilingual online-information analysis), <a class="lk" href="https://aiacademy.edu.vn/product/giai-phap-so-hoa-du-lieu-ung-dung-cong-nghe-ai-ocr">AI-OCR</a> document digitisation and <a class="lk" href="https://aiacademy.edu.vn/product/phan-mem-nextco">NEXTCO</a> (certificate-of-origin automation).</li>
+    <li>Dashboards, data tables and reactive forms on RxJS and REST APIs, turning design mock-ups into responsive UI together with the AI/backend team.</li>
   </ul>
 </div>
 
