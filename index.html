@@ -92,6 +92,17 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   </div>
 
   <div class="proj">
+    <div class="row"><span class="proj-title">Architecture, real-time, performance &amp; security (cross-app)</span><span class="date">2023 – Present</span></div>
+    <div class="stack">Next.js 16 (App Router) · Nx · MQTT / WebSocket · Playwright · Vercel · GitLab CI</div>
+    <ul>
+      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an <b>Nx monorepo on Next.js 16</b>: BFF session auth (email, social, QR login), MUI design system, markets and spot-trading pages with TradingView, a reusable <b>real-time package over MQTT</b> (ref-counted topic subscriptions, keep-alive) and Playwright e2e on Nx-affected CI.</li>
+      <li><b>Real-time data</b>: WebSocket streams for Earn balances, fees and MT5 exchange rates (migrated to the tick-rate feed), with safe JPY/USDT conversion for wallet totals.</li>
+      <li><b>Security hardening</b>: one shared promise for token refresh (no parallel-refresh race), no client-router caching of auth redirects, sanitised CMS HTML against XSS, hashed client-side keys and regular Node / library security upgrades.</li>
+      <li><b>SEO &amp; performance</b>: SSR routing and metadata for JA/EN public pages, lazy-loaded images and components, smaller first loads on campaign pages.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
     <div class="row"><span class="proj-title">AI-assisted delivery &amp; team contributions</span><span class="date">2025 – Present</span></div>
     <ul>
       <li>Co-authored the team's <b>AI-agent conventions</b> (AGENTS.md, per-app coding rules, Claude Code skills) so that agents follow the monorepo's architecture and Git workflow.</li>

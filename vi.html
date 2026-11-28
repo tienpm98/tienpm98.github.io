@@ -94,6 +94,17 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   </div>
 
   <div class="proj">
+    <div class="row"><span class="proj-title">Kiến trúc, realtime, hiệu năng &amp; bảo mật (xuyên các app)</span><span class="date">2023 – nay</span></div>
+    <div class="stack">Next.js 16 (App Router) · Nx · MQTT / WebSocket · Playwright · Vercel · GitLab CI</div>
+    <ul>
+      <li><b>Chủ động dựng lại</b> sàn Nuxt 2 thành <b>Nx monorepo trên Next.js 16</b>: xác thực phiên qua BFF (email, social, đăng nhập QR), design system MUI, trang thị trường và giao dịch spot với TradingView, <b>package realtime dùng chung qua MQTT</b> (đếm tham chiếu khi subscribe topic, keep-alive) và e2e Playwright chạy trên CI theo Nx affected.</li>
+      <li><b>Dữ liệu realtime</b>: stream WebSocket cho số dư Earn, phí và tỷ giá MT5 (chuyển sang nguồn tick rate), quy đổi JPY/USDT an toàn khi tính tổng ví.</li>
+      <li><b>Tăng cường bảo mật</b>: dùng chung một promise khi refresh token (tránh race khi refresh song song), không cache redirect theo trạng thái đăng nhập ở client router, sanitize HTML từ CMS chống XSS, hash key phía client, cập nhật bảo mật Node và thư viện định kỳ.</li>
+      <li><b>SEO &amp; hiệu năng</b>: SSR routing và metadata cho các trang public JA/EN, lazy-load ảnh và component, giảm tải lần đầu cho trang campaign.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
     <div class="row"><span class="proj-title">Phát triển với AI &amp; đóng góp cho team</span><span class="date">2025 – nay</span></div>
     <ul>
       <li>Đồng soạn <b>quy chuẩn cho AI agent</b> của team (AGENTS.md, quy tắc code theo từng app, Claude Code skill) để agent tuân thủ kiến trúc monorepo và quy trình Git.</li>
