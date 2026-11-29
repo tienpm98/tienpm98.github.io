@@ -24,7 +24,9 @@ p.summary { margin:0; color:var(--gray); text-align:justify; }
 .role { font-variant:small-caps; color:var(--gray); font-size:9.6pt; letter-spacing:.3pt; }
 .date { font-style:italic; color:var(--light); font-size:8.8pt; white-space:nowrap; }
 .ctx { color:var(--gray); font-size:9pt; margin:1.5pt 0 2pt; }
-.proj { margin:4pt 0 0 0; break-inside:avoid; }
+.proj { margin:4pt 0 0 0; }
+.proj > .row { break-after:avoid; }
+li { break-inside:avoid; }
 .proj-title { font-weight:600; color:#222; font-size:9.6pt; }
 .stack { color:var(--accent); font-size:8.5pt; }
 ul { margin:1.5pt 0 0; padding-left:12pt; }
@@ -33,7 +35,7 @@ li::marker { color:var(--accent); }
 b { font-weight:600; color:#222; }
 table.skills { width:100%; border-collapse:collapse; }
 table.skills td { vertical-align:top; padding:1.6pt 0; }
-table.skills td.k { width:27%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
+table.skills td.k { width:20%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
 table.skills td.v { color:#444; }
 .avoid { break-inside:avoid; }
 a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
@@ -44,12 +46,12 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <header>
   <div class="name"><span class="first">Phạm Minh</span> <span class="last">Tiến</span></div>
-  <div class="position">Frontend Developer · Fintech &amp; Banking Web · React / Next.js · Angular · Vue / Nuxt</div>
+  <div class="position">Frontend Developer · Fintech &amp; Banking · Scalable Architecture · React / Next.js · Angular · Vue / Nuxt</div>
   <div class="contact"><span><a href="mailto:phaminhtien2424@gmail.com">phaminhtien2424@gmail.com</a></span><span><a href="https://github.com/tienpm98">github.com/tienpm98</a></span><span>Hanoi, Vietnam</span><span><a href="vi.html">Tiếng Việt</a></span></div>
 </header>
 
 <h2><span><span class="hl">Sum</span>mary</span></h2>
-<p class="summary">Frontend engineer with <b>6+ years</b> building production web apps in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing financial platforms</b>: account opening and onboarding, <b>deposits, withdrawals and internal transfers</b> across 5 payment providers and bank transfer, <b>OTP / 2FA-protected transactions</b>, real-time balances and rates, and statement exports for global and Japanese users. At home with the details money UIs depend on: <b>decimal-safe amounts, session and token security, XSS-safe rendering</b>, multi-language (VI / EN / JA) and tested code in a monorepo. 2 years reporting directly to a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
+<p class="summary">Frontend engineer with <b>6+ years</b> building production web apps in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing financial platforms</b>: account opening and onboarding, <b>deposits, withdrawals and internal transfers</b> across 5 payment providers and bank transfer, <b>OTP / 2FA-protected transactions</b>, real-time balances and rates, and statement exports for global and Japanese users. At home with the details money UIs depend on: <b>decimal-safe amounts, session and token security, XSS-safe rendering</b>, multi-language (VI / EN / JA) and tested code. I build frontends to scale: <b>modular monorepos and micro-frontends, clear API / data / state / UI layers and lint-enforced dependency rules</b>, with conventions written down so the team builds the same way. 2 years reporting directly to a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
 
 <h2><span><span class="hl">Exp</span>erience</span></h2>
 
@@ -57,7 +59,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="row"><span class="org">Blitz Labo (Cryptopie Labo Co., Ltd.)</span><span class="loc">Hanoi, Vietnam</span></div>
   <div class="row"><span class="role">Frontend Developer</span><span class="date">Mar 2023 – Present</span></div>
   <div class="ctx">Fintech company building <b>bitcastle</b> (<a class="lk" href="https://bitcastle.io">bitcastle.io</a>): crypto exchange, Earn and MT4/MT5 FX trading in one account. I work across three customer-facing apps: the <b>Exchange Web App</b> (<a class="lk" href="https://bitcastle.io/en">bitcastle.io</a>, Nuxt / Vue), the <b>FX Trading Portal for Japan</b> (<a class="lk" href="https://bitcastle.io/ja/fx/">bitcastle.io/ja/fx</a>, Next.js / React / TypeScript) and the <b>FX Partner Portal</b> (<a class="lk" href="https://fxpartner.bitcastle.io/ja">fxpartner.bitcastle.io</a>, Vue). Scrum team with PO, BA, designers, backend and QA.</div>
-  <div class="stack">Next.js 14 / 16 · React 18 · TypeScript · Nx monorepo · Redux Toolkit / Saga · Nuxt 2 · Vue 2 / 3 · MUI · Tailwind · BigNumber.js · MQTT / WebSocket · Jest · Playwright · GitLab CI</div>
+  <div class="stack">Next.js 14 / 16 · React 18 / 19 · TypeScript · Nx monorepo · Module Federation · Redux Toolkit / Saga · Nuxt 2 · Vue 2 / 3 · MUI · Tailwind · BigNumber.js · MQTT / WebSocket · Jest · Playwright · GitLab CI</div>
 
   <div class="proj">
     <div class="row"><span class="proj-title">Payments &amp; money movement</span></div>
@@ -78,10 +80,11 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">Architecture &amp; real-time data</span></div>
+    <div class="row"><span class="proj-title">Architecture &amp; scalability</span></div>
     <ul>
-      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an <b>Nx monorepo on Next.js 16</b>: BFF session auth (email, social, QR login), MUI design system, markets and spot trading with TradingView, a reusable <b>real-time package over MQTT</b> (ref-counted subscriptions, keep-alive), Playwright e2e on Nx-affected CI.</li>
-      <li><b>WebSocket streams</b> for balances, fees and FX rates (migrated to the tick-rate feed) with safe JPY / USDT conversion of wallet totals; shared UI, auth and i18n packages used by every app in the monorepo.</li>
+      <li><b>bitcastle workspace</b>: Nx monorepo of React <b>micro-frontends</b> (FX, MACS and MACS-AI built as independent Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Each app is sliced by domain (deposit, withdraw, wallet, KYC, orders): <b>typed API module → models → Redux Toolkit / Saga slice → hooks → pages</b>, with one Axios core and a separate client per backend (FX, PAMM, MACS-AI). Built MACS / MACS-AI features (order history, account selector, navigation) and a shared, unit-tested PAMM error resolver in the i18n package (error codes → translated messages).</li>
+      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an <b>Nx monorepo on Next.js 16 / React 19</b>, designed to scale: <b>lint-enforced dependency rules</b> (app → ui / data / util, util depends on nothing), separate server and client API layers for Server Components, MUI kept behind in-house wrappers (direct imports are lint errors), and code promoted to a <b>versioned package</b> (nx release, GitHub Packages) only when a second app needs it. BFF session auth (email, social, QR login), TradingView spot trading, a reusable <b>real-time package over MQTT</b> (ref-counted subscriptions, keep-alive), Playwright smoke tests per route on Nx-affected CI; conventions documented for the team and its AI tools.</li>
+      <li><b>WebSocket streams</b> for balances, fees and FX rates (tick-rate feed) with safe JPY / USDT conversion of wallet totals.</li>
     </ul>
   </div>
 
@@ -89,7 +92,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Customer engagement, mobile &amp; team</span></div>
     <ul>
       <li>Points &amp; rewards (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) with deep links into the mobile app, campaigns and trading competitions (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, market-rates and economic-calendar pages with component and e2e tests, mobile-app web views (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), SSR metadata for JA / EN pages and GA conversion tracking.</li>
-      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules); every merge gets human review plus two AI reviews, with a pre-push gate on auth / payment changes. Interview Frontend candidates and review teammates' merge requests.</li>
+      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules); every merge gets human review plus two AI reviews, with a pre-push gate on auth / payment changes. Interview Frontend candidates; review teammates' MRs.</li>
     </ul>
   </div>
 </div>
@@ -97,7 +100,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 <div class="entry avoid">
   <div class="row"><span class="org">VietkenTech</span><span class="loc">Hanoi, Vietnam</span></div>
   <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
-  <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>; specs, stand-ups, demos and code reviews in <b>English</b>, often with the clients' own engineers.</div>
+  <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>; specs, stand-ups, demos and code reviews in <b>English</b>.</div>
   <div class="stack">React · TypeScript · GraphQL / Apollo Client · Next.js · Vue.js · Stencil (Web Components) · D3.js · DatoCMS</div>
   <ul>
     <li><b>Event booking platform</b> for a German business client (private): <b>React + TypeScript + Apollo Client on GraphQL</b>. Booking calendar with drag-and-drop rescheduling and capacity / time-slot conflict checks; <b>ticket export</b> as PDF with QR code and a shareable link for guests; real-time availability via GraphQL subscriptions; role-based screens (admin, organiser, client); DE / EN. Generated types (GraphQL Code Generator), optimistic UI, Jest + React Testing Library.</li>
@@ -127,11 +130,12 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <h2 class="avoid"><span><span class="hl">Ski</span>lls</span></h2>
 <table class="skills avoid">
-  <tr><td class="k">Frameworks</td><td class="v">React 18, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components); TypeScript, JavaScript, HTML5, SCSS</td></tr>
-  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo Client, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
-  <tr><td class="k">Financial UI</td><td class="v">Deposit / withdraw / transfer flows, payment-provider integration, OTP / 2FA steps, decimal-safe amounts, statements and CSV export, real-time balances and rates</td></tr>
-  <tr><td class="k">Security</td><td class="v">Token-refresh and session handling, BFF auth, XSS sanitisation, input validation, dependency security upgrades</td></tr>
-  <tr><td class="k">UI &amp; Quality</td><td class="v">MUI, Tailwind CSS, Storybook, Figma-to-code, i18n (VI / EN / JA); Jest, Vitest, Playwright, ESLint, Husky, Nx, Docker, GitLab CI</td></tr>
+  <tr><td class="k">Frameworks</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components); TypeScript, JavaScript, HTML5, SCSS</td></tr>
+  <tr><td class="k">Architecture</td><td class="v">Nx monorepo, Module Federation micro-frontends, layered API / model / state / UI, lint-enforced boundaries, versioned shared packages, BFF, SSR / RSC</td></tr>
+  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
+  <tr><td class="k">Financial UI</td><td class="v">Deposit / withdraw / transfer, payment providers, OTP / 2FA, decimal-safe amounts, statements / CSV</td></tr>
+  <tr><td class="k">Security</td><td class="v">Token refresh and sessions, BFF auth, XSS sanitisation, input validation, dependency upgrades</td></tr>
+  <tr><td class="k">UI &amp; Quality</td><td class="v">MUI, Tailwind, Storybook, Figma-to-code, i18n (VI / EN / JA); Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
   <tr><td class="k">AI tooling</td><td class="v">Claude Code, Codex, MCP (Figma, Jira / Confluence), always with human code review</td></tr>
   <tr><td class="k">Languages</td><td class="v">Vietnamese (native), English (professional working proficiency); Agile / Scrum</td></tr>
 </table>

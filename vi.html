@@ -24,7 +24,9 @@ p.summary { margin:0; color:var(--gray); text-align:justify; }
 .role { font-variant:small-caps; color:var(--gray); font-size:9.6pt; letter-spacing:.3pt; }
 .date { font-style:italic; color:var(--light); font-size:8.8pt; white-space:nowrap; }
 .ctx { color:var(--gray); font-size:9pt; margin:1.5pt 0 2pt; }
-.proj { margin:4pt 0 0 0; break-inside:avoid; }
+.proj { margin:4pt 0 0 0; }
+.proj > .row { break-after:avoid; }
+li { break-inside:avoid; }
 .proj-title { font-weight:600; color:#222; font-size:9.6pt; }
 .stack { color:var(--accent); font-size:8.5pt; }
 ul { margin:1.5pt 0 0; padding-left:12pt; }
@@ -33,7 +35,7 @@ li::marker { color:var(--accent); }
 b { font-weight:600; color:#222; }
 table.skills { width:100%; border-collapse:collapse; }
 table.skills td { vertical-align:top; padding:1.6pt 0; }
-table.skills td.k { width:27%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
+table.skills td.k { width:20%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
 table.skills td.v { color:#444; }
 .avoid { break-inside:avoid; }
 /* Small caps on Vietnamese diacritics produce mixed-case text for ATS; use plain case instead */
@@ -46,12 +48,12 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <header>
   <div class="name"><span class="first">Phạm Minh</span> <span class="last">Tiến</span></div>
-  <div class="position">Frontend Developer · Web Tài chính – Ngân hàng · React / Next.js · Angular · Vue / Nuxt</div>
+  <div class="position">Frontend Developer · Tài chính – Ngân hàng · Kiến trúc mở rộng · React / Next.js · Angular · Vue / Nuxt</div>
   <div class="contact"><span><a href="mailto:phaminhtien2424@gmail.com">phaminhtien2424@gmail.com</a></span><span><a href="https://github.com/tienpm98">github.com/tienpm98</a></span><span>Hà Nội</span><span><a href="index.html">English</a></span></div>
 </header>
 
 <h2><span><span class="hl">Giớ</span>i thiệu</span></h2>
-<p class="summary">Frontend Developer với <b>hơn 6 năm kinh nghiệm</b> xây dựng ứng dụng web production bằng React / Next.js, Angular và Vue / Nuxt, trong đó <b>hơn 3 năm làm nền tảng tài chính cho khách hàng cuối</b>: mở tài khoản và onboarding, <b>nạp, rút và chuyển tiền nội bộ</b> qua 5 cổng thanh toán và chuyển khoản ngân hàng, <b>giao dịch có xác thực OTP / 2FA</b>, số dư và tỷ giá realtime, xuất sao kê cho người dùng quốc tế và Nhật Bản. Nắm chắc những chi tiết mà giao diện tài chính phụ thuộc vào: <b>tính toán số tiền không sai số thập phân, bảo mật phiên đăng nhập và token, chống XSS</b>, đa ngôn ngữ (VI / EN / JA) và code có test trong monorepo. 2 năm báo cáo trực tiếp cho quản lý người Đức bằng tiếng Anh. Định hướng phát triển frontend an toàn, ổn định cho sản phẩm tài chính – ngân hàng.</p>
+<p class="summary">Frontend Developer với <b>hơn 6 năm kinh nghiệm</b> xây dựng ứng dụng web production bằng React / Next.js, Angular và Vue / Nuxt, trong đó <b>hơn 3 năm làm nền tảng tài chính cho khách hàng cuối</b>: mở tài khoản và onboarding, <b>nạp, rút và chuyển tiền nội bộ</b> qua 5 cổng thanh toán và chuyển khoản ngân hàng, <b>giao dịch có xác thực OTP / 2FA</b>, số dư và tỷ giá realtime, xuất sao kê cho người dùng quốc tế và Nhật Bản. Nắm chắc những chi tiết mà giao diện tài chính phụ thuộc vào: <b>tính toán số tiền không sai số thập phân, bảo mật phiên đăng nhập và token, chống XSS</b>, đa ngôn ngữ (VI / EN / JA) và code có test. Xây frontend theo hướng dễ mở rộng: <b>monorepo và micro-frontend theo module, tách lớp API / dữ liệu / state / UI, quy tắc phụ thuộc do lint kiểm soát</b>, quy ước viết thành tài liệu để cả team code cùng một cách. 2 năm báo cáo trực tiếp cho quản lý người Đức bằng tiếng Anh. Định hướng phát triển frontend an toàn, ổn định cho sản phẩm tài chính – ngân hàng.</p>
 
 <h2><span><span class="hl">Kin</span>h nghiệm làm việc</span></h2>
 
@@ -59,7 +61,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="row"><span class="org">Blitz Labo (Công ty TNHH Cryptopie Labo)</span><span class="loc">Hà Nội</span></div>
   <div class="row"><span class="role">Lập trình viên Frontend</span><span class="date">03/2023 – nay</span></div>
   <div class="ctx">Công ty fintech phát triển <b>bitcastle</b> (<a class="lk" href="https://bitcastle.io">bitcastle.io</a>): sàn crypto, Earn và giao dịch FX MT4/MT5 trong cùng một tài khoản. Tôi làm trên ba ứng dụng cho khách hàng: <b>Exchange Web App</b> (<a class="lk" href="https://bitcastle.io/en">bitcastle.io</a>, Nuxt / Vue), <b>Cổng giao dịch FX cho thị trường Nhật</b> (<a class="lk" href="https://bitcastle.io/ja/fx/">bitcastle.io/ja/fx</a>, Next.js / React / TypeScript) và <b>Cổng đối tác FX</b> (<a class="lk" href="https://fxpartner.bitcastle.io/ja">fxpartner.bitcastle.io</a>, Vue). Team Scrum cùng PO, BA, designer, backend và QA.</div>
-  <div class="stack">Next.js 14 / 16 · React 18 · TypeScript · Nx monorepo · Redux Toolkit / Saga · Nuxt 2 · Vue 2 / 3 · MUI · Tailwind · BigNumber.js · MQTT / WebSocket · Jest · Playwright · GitLab CI</div>
+  <div class="stack">Next.js 14 / 16 · React 18 / 19 · TypeScript · Nx monorepo · Module Federation · Redux Toolkit / Saga · Nuxt 2 · Vue 2 / 3 · MUI · Tailwind · BigNumber.js · MQTT / WebSocket · Jest · Playwright · GitLab CI</div>
 
   <div class="proj">
     <div class="row"><span class="proj-title">Thanh toán &amp; luồng tiền</span></div>
@@ -80,10 +82,11 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   </div>
 
   <div class="proj">
-    <div class="row"><span class="proj-title">Kiến trúc &amp; dữ liệu realtime</span></div>
+    <div class="row"><span class="proj-title">Kiến trúc &amp; khả năng mở rộng</span></div>
     <ul>
-      <li><b>Chủ động xây lại</b> sàn Nuxt 2 thành <b>Nx monorepo trên Next.js 16</b>: xác thực phiên qua BFF (email, mạng xã hội, đăng nhập QR), design system MUI, trang thị trường và giao dịch spot với TradingView, <b>package realtime dùng lại được trên MQTT</b> (đếm tham chiếu subscription, keep-alive), e2e Playwright trên CI theo Nx-affected.</li>
-      <li><b>Luồng WebSocket</b> cho số dư, phí và tỷ giá FX (chuyển sang feed tick-rate), quy đổi JPY / USDT an toàn cho tổng ví; các package UI, auth và i18n dùng chung cho mọi app trong monorepo.</li>
+      <li><b>bitcastle workspace</b>: Nx monorepo gồm các <b>micro-frontend</b> React (FX, MACS, MACS-AI là các remote Webpack Module Federation độc lập) dùng chung package auth, socket, i18n và UI. Mỗi app chia theo nghiệp vụ (nạp, rút, ví, KYC, lệnh): <b>module API có kiểu → model → slice Redux Toolkit / Saga → hook → trang</b>, với một lõi Axios và client riêng cho từng backend (FX, PAMM, MACS-AI). Làm các tính năng MACS / MACS-AI (lịch sử lệnh, chọn tài khoản, điều hướng) và bộ xử lý lỗi PAMM dùng chung trong package i18n, có unit test (mã lỗi → thông báo đã dịch).</li>
+      <li><b>Chủ động xây lại</b> sàn Nuxt 2 thành <b>Nx monorepo trên Next.js 16 / React 19</b>, thiết kế để mở rộng: <b>quy tắc phụ thuộc do lint kiểm soát</b> (app → ui / data / util, util không phụ thuộc gì), tách lớp API phía server và phía client cho Server Components, MUI nằm sau các wrapper nội bộ (import trực tiếp là lỗi lint), code chỉ tách thành <b>package có version</b> (nx release, GitHub Packages) khi có app thứ hai cần dùng. Xác thực phiên qua BFF (email, mạng xã hội, đăng nhập QR), giao dịch spot với TradingView, <b>package realtime dùng lại được trên MQTT</b> (đếm tham chiếu subscription, keep-alive), smoke test Playwright cho từng route trên CI theo Nx-affected; quy ước viết thành tài liệu cho team và công cụ AI.</li>
+      <li><b>Luồng WebSocket</b> cho số dư, phí và tỷ giá FX (feed tick-rate), quy đổi JPY / USDT an toàn cho tổng ví.</li>
     </ul>
   </div>
 
@@ -91,7 +94,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Tương tác khách hàng, mobile &amp; team</span></div>
     <ul>
       <li>Hệ thống điểm thưởng (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) có deep link vào app mobile, campaign và giải đấu giao dịch (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), thông báo có chế độ khách, trang tỷ giá và lịch kinh tế có component test và e2e test, web view cho app mobile (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), metadata SSR cho trang JA / EN và đo chuyển đổi GA.</li>
-      <li>Đồng xây dựng quy ước AI agent của team (AGENTS.md, quy tắc code); mỗi merge request đều có người review cùng hai lượt AI review, kèm cổng chặn trước khi push với thay đổi về auth / thanh toán. Phỏng vấn ứng viên Frontend và review merge request của đồng nghiệp.</li>
+      <li>Đồng xây dựng quy ước AI agent của team (AGENTS.md, quy tắc code); mỗi merge request đều có người review cùng hai lượt AI review, kèm cổng chặn trước khi push với thay đổi về auth / thanh toán. Phỏng vấn ứng viên Frontend; review MR của đồng nghiệp.</li>
     </ul>
   </div>
 </div>
@@ -99,7 +102,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 <div class="entry avoid">
   <div class="row"><span class="org">VietkenTech</span><span class="loc">Hà Nội</span></div>
   <div class="row"><span class="role">Lập trình viên Frontend</span><span class="date">2020 – 2022</span></div>
-  <div class="ctx">Công ty outsourcing vốn Đức. Báo cáo <b>trực tiếp cho quản lý người Đức</b>; spec, stand-up, demo và code review bằng <b>tiếng Anh</b>, nhiều khi trao đổi trực tiếp với kỹ sư phía khách hàng.</div>
+  <div class="ctx">Công ty outsourcing vốn Đức. Báo cáo <b>trực tiếp cho quản lý người Đức</b>; spec, stand-up, demo và code review bằng <b>tiếng Anh</b>.</div>
   <div class="stack">React · TypeScript · GraphQL / Apollo Client · Next.js · Vue.js · Stencil (Web Components) · D3.js · DatoCMS</div>
   <ul>
     <li><b>Nền tảng đặt lịch sự kiện</b> cho một doanh nghiệp Đức (dự án private): <b>React + TypeScript + Apollo Client trên GraphQL</b>. Lịch đặt chỗ kéo-thả để đổi lịch, kiểm tra sức chứa và trùng khung giờ; <b>xuất vé</b> PDF có mã QR và link chia sẻ cho khách; cập nhật chỗ trống realtime qua GraphQL subscription; màn hình theo vai trò (admin, ban tổ chức, khách hàng); DE / EN. Sinh type bằng GraphQL Code Generator, optimistic UI, Jest + React Testing Library.</li>
@@ -129,11 +132,12 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <h2 class="avoid"><span><span class="hl">Kỹ </span>năng</span></h2>
 <table class="skills avoid">
-  <tr><td class="k">Framework</td><td class="v">React 18, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components); TypeScript, JavaScript, HTML5, SCSS</td></tr>
-  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo Client, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
-  <tr><td class="k">Nghiệp vụ tài chính</td><td class="v">Luồng nạp / rút / chuyển tiền, tích hợp cổng thanh toán, bước OTP / 2FA, số tiền không sai số thập phân, sao kê và xuất CSV, số dư và tỷ giá realtime</td></tr>
-  <tr><td class="k">Bảo mật</td><td class="v">Refresh token và quản lý phiên, xác thực qua BFF, sanitize chống XSS, validate đầu vào, nâng cấp bảo mật thư viện</td></tr>
-  <tr><td class="k">UI &amp; Chất lượng</td><td class="v">MUI, Tailwind CSS, Storybook, Figma sang code, đa ngôn ngữ (VI / EN / JA); Jest, Vitest, Playwright, ESLint, Husky, Nx, Docker, GitLab CI</td></tr>
+  <tr><td class="k">Framework</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components); TypeScript, JavaScript, HTML5, SCSS</td></tr>
+  <tr><td class="k">Kiến trúc</td><td class="v">Nx monorepo, micro-frontend với Module Federation, tách lớp API / model / state / UI, ranh giới module do lint kiểm soát, package dùng chung có version, BFF, SSR / RSC</td></tr>
+  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
+  <tr><td class="k">Nghiệp vụ tài chính</td><td class="v">Nạp / rút / chuyển tiền, cổng thanh toán, OTP / 2FA, số tiền không sai số thập phân, sao kê / CSV</td></tr>
+  <tr><td class="k">Bảo mật</td><td class="v">Refresh token và phiên, xác thực BFF, sanitize chống XSS, validate đầu vào, nâng cấp thư viện</td></tr>
+  <tr><td class="k">UI &amp; Chất lượng</td><td class="v">MUI, Tailwind, Storybook, Figma sang code, đa ngôn ngữ (VI / EN / JA); Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
   <tr><td class="k">Công cụ AI</td><td class="v">Claude Code, Codex, MCP (Figma, Jira / Confluence), luôn có người review code</td></tr>
   <tr><td class="k">Ngoại ngữ</td><td class="v">Tiếng Anh: giao tiếp và làm việc chuyên môn; Agile / Scrum</td></tr>
 </table>
