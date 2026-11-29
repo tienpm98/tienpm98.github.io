@@ -116,6 +116,15 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   </ul>
 </div>
 
+<h2 class="avoid"><span><span class="hl">Ope</span>n Source</span></h2>
+<div class="entry avoid">
+  <div class="row"><span class="org">Ghostfolio · <a class="lk" href="https://github.com/ghostfolio/ghostfolio">github.com/ghostfolio/ghostfolio</a></span><span class="date">Nov 2026</span></div>
+  <div class="stack">Angular · Nx · TypeScript · RxJS · Jest</div>
+  <ul>
+    <li>Open-source wealth-management platform (~9.8k ★). Contributed <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date in the markets overview and watchlist showed <b>one day early for users behind UTC</b>, because market data is stored at midnight UTC and rendered in local time. Converted it to the local calendar date in the data layer, following the maintainers' approach, and added <b>time-zone-specific Jest tests</b> (custom jsdom environment) that fail without the fix.</li>
+  </ul>
+</div>
+
 <h2 class="avoid"><span><span class="hl">Ski</span>lls</span></h2>
 <table class="skills avoid">
   <tr><td class="k">Frameworks</td><td class="v">React 18, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components); TypeScript, JavaScript, HTML5, SCSS</td></tr>
