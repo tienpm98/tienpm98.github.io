@@ -92,7 +92,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Customer engagement, mobile &amp; team</span></div>
     <ul>
       <li>Points &amp; rewards (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) with deep links into the mobile app, campaigns and trading competitions (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, market-rates and economic-calendar pages with component and e2e tests, mobile-app web views (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), SSR metadata for JA / EN pages and GA conversion tracking.</li>
-      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules). Every merge gets human review plus two AI reviews, with a pre-push gate on auth / payment changes. Interview Frontend candidates and review teammates' MRs.</li>
+      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules). A second agent (Codex) reviews each diff in a fresh context, tests run in a separate session, auth / payment changes hit a pre-push gate, and every merge gets human review. Interview Frontend candidates and review teammates' MRs.</li>
     </ul>
   </div>
 </div>
@@ -124,19 +124,19 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="row"><span class="org">Ghostfolio · <a class="lk" href="https://github.com/ghostfolio/ghostfolio">github.com/ghostfolio/ghostfolio</a></span><span class="date">Nov 2026</span></div>
   <div class="stack">Angular · Nx · TypeScript · RxJS · Jest</div>
   <ul>
-    <li>Open-source wealth-management platform (~9.8k ★). Contributed <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date in the markets overview and watchlist showed <b>one day early for users behind UTC</b>, because market data is stored at midnight UTC and rendered in local time. Converted it to the local calendar date in the data layer, following the maintainers' approach, and added time-zone-specific Jest tests (custom jsdom environment) that fail without the fix.</li>
+    <li>Open-source wealth-management platform (~9.8k ★). Contributed <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date in the markets overview and watchlist showed <b>one day early for users behind UTC</b>, because market data is stored at midnight UTC and rendered in local time. Converted it to the local calendar date in the data layer and added time-zone-specific Jest tests that fail without the fix.</li>
   </ul>
 </div>
 
 <h2 class="avoid"><span><span class="hl">Ski</span>lls</span></h2>
 <table class="skills avoid">
-  <tr><td class="k">Frameworks</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components), TypeScript, JavaScript, HTML5, SCSS</td></tr>
+  <tr><td class="k">Frameworks</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil, TypeScript, HTML5, SCSS</td></tr>
   <tr><td class="k">Architecture</td><td class="v">Nx monorepo, Module Federation micro-frontends, layered API / model / state / UI, lint-enforced boundaries, versioned shared packages, BFF, SSR / RSC</td></tr>
   <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
   <tr><td class="k">Financial UI</td><td class="v">Deposit / withdraw / transfer, payment providers, OTP / 2FA, decimal-safe amounts, statements / CSV</td></tr>
   <tr><td class="k">Security</td><td class="v">Token refresh and sessions, BFF auth, XSS sanitisation, input validation, dependency upgrades</td></tr>
   <tr><td class="k">UI &amp; Quality</td><td class="v">MUI, Tailwind, Storybook, Figma-to-code, i18n (VI / EN / JA), Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
-  <tr><td class="k">AI tooling</td><td class="v">Claude Code, Codex, MCP (Figma, Jira / Confluence), always with human code review</td></tr>
+  <tr><td class="k">AI tooling</td><td class="v">Claude Code (skills, subagents, hooks), Codex, MCP (Jira, Figma, Playwright)</td></tr>
   <tr><td class="k">Languages</td><td class="v">Vietnamese (native), English (professional working proficiency), Agile / Scrum</td></tr>
 </table>
 

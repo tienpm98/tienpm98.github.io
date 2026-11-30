@@ -94,7 +94,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Tương tác khách hàng, mobile &amp; team</span></div>
     <ul>
       <li>Hệ thống điểm thưởng (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) có deep link vào app mobile, campaign và giải đấu giao dịch (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), thông báo có chế độ khách, trang tỷ giá và lịch kinh tế có component test và e2e test, web view cho app mobile (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), metadata SSR cho trang JA / EN và đo chuyển đổi GA.</li>
-      <li>Đồng xây dựng quy ước AI agent của team (AGENTS.md, quy tắc code). Mỗi merge request đều có người review cùng hai lượt AI review, kèm cổng chặn trước khi push với thay đổi về auth / thanh toán. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
+      <li>Đồng xây dựng quy ước AI agent của team (AGENTS.md, quy tắc code). Agent thứ hai (Codex) review từng diff với ngữ cảnh mới, test chạy ở phiên riêng, thay đổi về auth / thanh toán qua cổng chặn trước khi push, và mọi merge đều có người review. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
     </ul>
   </div>
 </div>
@@ -126,19 +126,19 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="row"><span class="org">Ghostfolio · <a class="lk" href="https://github.com/ghostfolio/ghostfolio">github.com/ghostfolio/ghostfolio</a></span><span class="date">11/2026</span></div>
   <div class="stack">Angular · Nx · TypeScript · RxJS · Jest</div>
   <ul>
-    <li>Nền tảng quản lý tài sản mã nguồn mở (~9.8k ★). Đóng góp <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: ngày “Last All Time High” trên trang thị trường và watchlist <b>bị lùi 1 ngày với người dùng ở múi giờ sau UTC</b>, do dữ liệu thị trường lưu ở nửa đêm UTC nhưng hiển thị theo giờ địa phương. Chuyển về đúng ngày lịch địa phương ở tầng dữ liệu theo cách maintainer đang dùng, kèm test Jest theo múi giờ (môi trường jsdom tuỳ biến) fail nếu chưa sửa.</li>
+    <li>Nền tảng quản lý tài sản mã nguồn mở (~9.8k ★). Đóng góp <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: ngày “Last All Time High” trên trang thị trường và watchlist <b>bị lùi 1 ngày với người dùng ở múi giờ sau UTC</b>, do dữ liệu thị trường lưu ở nửa đêm UTC nhưng hiển thị theo giờ địa phương. Chuyển về đúng ngày lịch địa phương ở tầng dữ liệu, kèm test Jest theo múi giờ fail nếu chưa sửa.</li>
   </ul>
 </div>
 
 <h2 class="avoid"><span><span class="hl">Kỹ </span>năng</span></h2>
 <table class="skills avoid">
-  <tr><td class="k">Framework</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components), TypeScript, JavaScript, HTML5, SCSS</td></tr>
+  <tr><td class="k">Framework</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil, TypeScript, HTML5, SCSS</td></tr>
   <tr><td class="k">Kiến trúc</td><td class="v">Nx monorepo, micro-frontend với Module Federation, tách lớp API / model / state / UI, ranh giới module do lint kiểm soát, package dùng chung có version, BFF, SSR / RSC</td></tr>
   <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
   <tr><td class="k">Nghiệp vụ tài chính</td><td class="v">Nạp / rút / chuyển tiền, cổng thanh toán, OTP / 2FA, số tiền không sai số thập phân, sao kê / CSV</td></tr>
   <tr><td class="k">Bảo mật</td><td class="v">Refresh token và phiên, xác thực BFF, sanitize chống XSS, validate đầu vào, nâng cấp thư viện</td></tr>
   <tr><td class="k">UI &amp; Chất lượng</td><td class="v">MUI, Tailwind, Storybook, Figma sang code, đa ngôn ngữ (VI / EN / JA), Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
-  <tr><td class="k">Công cụ AI</td><td class="v">Claude Code, Codex, MCP (Figma, Jira / Confluence), luôn có người review code</td></tr>
+  <tr><td class="k">Công cụ AI</td><td class="v">Claude Code (skill, subagent, hook), Codex, MCP (Jira, Figma, Playwright)</td></tr>
   <tr><td class="k">Ngoại ngữ</td><td class="v">Tiếng Anh: giao tiếp và làm việc chuyên môn, Agile / Scrum</td></tr>
 </table>
 
