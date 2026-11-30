@@ -53,7 +53,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 </header>
 
 <h2><span><span class="hl">Giớ</span>i thiệu</span></h2>
-<p class="summary">Frontend Developer với <b>hơn 6 năm kinh nghiệm</b> xây dựng ứng dụng web production bằng React / Next.js, Angular và Vue / Nuxt, trong đó <b>hơn 3 năm làm nền tảng tài chính cho khách hàng cuối</b>: mở tài khoản và onboarding, nạp, rút và chuyển tiền nội bộ qua 5 cổng thanh toán và chuyển khoản ngân hàng, giao dịch có xác thực OTP / 2FA, số dư và tỷ giá realtime, xuất sao kê cho người dùng quốc tế và Nhật Bản. Nắm chắc những chi tiết mà giao diện tài chính phụ thuộc vào: tính toán số tiền không sai số thập phân, bảo mật phiên đăng nhập và token, chống XSS, đa ngôn ngữ (VI / EN / JA) và code có test. Xây frontend theo hướng dễ mở rộng: monorepo và micro-frontend theo module, tách lớp API / dữ liệu / state / UI, quy tắc phụ thuộc do lint kiểm soát, quy ước viết thành tài liệu để cả team code cùng một cách. 2 năm báo cáo trực tiếp cho quản lý người Đức bằng tiếng Anh. Định hướng phát triển frontend an toàn, ổn định cho sản phẩm tài chính – ngân hàng.</p>
+<p class="summary">Frontend Developer với <b>hơn 6 năm kinh nghiệm</b> React / Next.js, Angular và Vue / Nuxt, trong đó <b>hơn 3 năm làm fintech cho khách hàng cuối</b>: onboarding, nạp, rút và chuyển tiền qua 5 cổng thanh toán, OTP / 2FA, số dư realtime cho người dùng quốc tế và Nhật Bản. Mạnh về giao diện tài chính tính tiền không sai số thập phân, bảo mật phiên đăng nhập và kiến trúc frontend dễ mở rộng (Nx monorepo, micro-frontend, tách lớp do lint kiểm soát). 2 năm làm việc trực tiếp với quản lý người Đức bằng tiếng Anh. Định hướng phát triển frontend an toàn, ổn định cho sản phẩm tài chính ngân hàng.</p>
 
 <h2><span><span class="hl">Kin</span>h nghiệm làm việc</span></h2>
 
@@ -84,8 +84,8 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="proj">
     <div class="row"><span class="proj-title">Kiến trúc &amp; khả năng mở rộng</span></div>
     <ul>
-      <li><b>bitcastle workspace</b>: Nx monorepo gồm các micro-frontend React (FX, MACS, MACS-AI là các remote Webpack Module Federation độc lập) dùng chung package auth, socket, i18n và UI. Mỗi app chia theo nghiệp vụ (nạp, rút, ví, KYC, lệnh) và tách lớp: trang dùng hook, hook đọc slice Redux Toolkit / Saga, saga gọi module API có kiểu. Một lõi Axios, mỗi backend (FX, PAMM, MACS-AI) có client riêng. Làm các tính năng MACS / MACS-AI (lịch sử lệnh, chọn tài khoản, điều hướng) và bộ xử lý lỗi PAMM dùng chung trong package i18n, chuyển mã lỗi backend thành thông báo đã dịch, có unit test.</li>
-      <li><b>Chủ động xây lại</b> sàn Nuxt 2 thành Nx monorepo trên Next.js 16 / React 19, thiết kế để mở rộng: quy tắc phụ thuộc do lint kiểm soát (app được dùng thư viện ui, data, util, còn util không phụ thuộc gì), tách lớp API phía server và phía client cho Server Components, MUI nằm sau các wrapper nội bộ (import trực tiếp là lỗi lint), code chỉ tách thành package có version (nx release, GitHub Packages) khi có app thứ hai cần dùng. Xác thực phiên qua BFF (email, mạng xã hội, đăng nhập QR), giao dịch spot với TradingView, package realtime dùng lại được trên MQTT (đếm tham chiếu subscription, keep-alive), smoke test Playwright cho từng route trên CI theo Nx-affected. Quy ước viết thành tài liệu cho team và công cụ AI.</li>
+      <li><b>bitcastle workspace</b>: Nx monorepo gồm các micro-frontend React (FX, MACS, MACS-AI là các remote Webpack Module Federation) dùng chung package auth, socket, i18n và UI. Mỗi app chia theo nghiệp vụ và tách lớp: trang dùng hook, hook đọc slice Redux Toolkit / Saga, saga gọi module API có kiểu. Làm các tính năng MACS / MACS-AI và bộ xử lý lỗi PAMM dùng chung, chuyển mã lỗi backend thành thông báo đã dịch, có unit test.</li>
+      <li><b>Chủ động xây lại</b> sàn Nuxt 2 thành Nx monorepo trên Next.js 16 / React 19: quy tắc phụ thuộc giữa app, ui, data, util do lint kiểm soát, tách lớp API phía server và client cho Server Components, MUI nằm sau wrapper nội bộ, chỉ tách package có version (nx release) khi có app thứ hai cần. Xác thực phiên qua BFF (email, mạng xã hội, QR), giao dịch spot với TradingView, package realtime MQTT dùng lại được, smoke test Playwright cho từng route trên CI theo Nx-affected.</li>
       <li><b>Luồng WebSocket</b> cho số dư, phí và tỷ giá FX (feed tick-rate), quy đổi JPY / USDT an toàn cho tổng ví.</li>
     </ul>
   </div>
@@ -94,7 +94,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Tương tác khách hàng, mobile &amp; team</span></div>
     <ul>
       <li>Hệ thống điểm thưởng (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) có deep link vào app mobile, campaign và giải đấu giao dịch (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), thông báo có chế độ khách, trang tỷ giá và lịch kinh tế có component test và e2e test, web view cho app mobile (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), metadata SSR cho trang JA / EN và đo chuyển đổi GA.</li>
-      <li>Đồng xây dựng quy ước AI agent của team (AGENTS.md, quy tắc code). Agent thứ hai (Codex) review từng diff với ngữ cảnh mới, test chạy ở phiên riêng, thay đổi về auth / thanh toán qua cổng chặn trước khi push, và mọi merge đều có người review. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
+      <li><b>Đồng xây dựng quy ước AI agent</b> của team (AGENTS.md, quy tắc code). Agent thứ hai (Codex) review từng diff với ngữ cảnh mới, test chạy ở phiên riêng, thay đổi về auth / thanh toán qua cổng chặn trước khi push, và mọi merge đều có người review. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
     </ul>
   </div>
 </div>
@@ -123,10 +123,12 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <h2 class="avoid"><span><span class="hl">Mã </span>nguồn mở</span></h2>
 <div class="entry avoid">
-  <div class="row"><span class="org">Ghostfolio · <a class="lk" href="https://github.com/ghostfolio/ghostfolio">github.com/ghostfolio/ghostfolio</a></span><span class="date">11/2026</span></div>
-  <div class="stack">Angular · Nx · TypeScript · RxJS · Jest</div>
+  <div class="row"><span class="org">Ghostfolio (~9.8k ★) · Bigcapital (~4.2k ★)</span><span class="date">11/2026</span></div>
+  <div class="stack">Angular · NestJS · TypeScript · Jest · ứng dụng quản lý tài sản và kế toán</div>
   <ul>
-    <li>Nền tảng quản lý tài sản mã nguồn mở (~9.8k ★). Đóng góp <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: ngày “Last All Time High” trên trang thị trường và watchlist <b>bị lùi 1 ngày với người dùng ở múi giờ sau UTC</b>, do dữ liệu thị trường lưu ở nửa đêm UTC nhưng hiển thị theo giờ địa phương. Chuyển về đúng ngày lịch địa phương ở tầng dữ liệu, kèm test Jest theo múi giờ fail nếu chưa sửa.</li>
+    <li><b>Ghostfolio</b> <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: ngày “Last All Time High” bị lùi 1 ngày với người dùng ở múi giờ sau UTC. Chuyển về đúng ngày lịch địa phương ở tầng dữ liệu, kèm test Jest theo múi giờ fail nếu chưa sửa.</li>
+    <li><b>Ghostfolio</b> <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8498">PR #8498</a>: khi nhập cổ tức, số lượng tính cả cổ phần mua đúng ngày giao dịch không hưởng quyền. Nay lấy số lượng của ngày trước đó.</li>
+    <li><b>Bigcapital</b> <a class="lk" href="https://github.com/bigcapitalhq/bigcapital/pull/1779">PR #1779</a>: PDF bán hàng cộng thuế vào tổng tiền từng dòng của chứng từ chưa gồm thuế. Nay tổng dòng là số tiền trừ chiết khấu.</li>
   </ul>
 </div>
 

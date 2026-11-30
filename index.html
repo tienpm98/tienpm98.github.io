@@ -51,7 +51,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 </header>
 
 <h2><span><span class="hl">Sum</span>mary</span></h2>
-<p class="summary">Frontend engineer with <b>6+ years</b> building production web apps in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing financial platforms</b>: account opening and onboarding, deposits, withdrawals and internal transfers across 5 payment providers and bank transfer, OTP / 2FA-protected transactions, real-time balances and rates, and statement exports for global and Japanese users. I know the details money UIs depend on: decimal-safe amounts, session and token security, XSS-safe rendering, multi-language (VI / EN / JA) and tested code. I build frontends to scale: modular monorepos and micro-frontends, clear API / data / state / UI layers and lint-enforced dependency rules, with conventions written down so the team builds the same way. 2 years reporting directly to a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
+<p class="summary">Frontend engineer with <b>6+ years</b> in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing fintech</b>: onboarding, deposits, withdrawals and transfers across 5 payment providers, OTP / 2FA and real-time balances for global and Japanese users. Strong on decimal-safe money UIs, session security and frontend architecture that scales (Nx monorepos, micro-frontends, lint-enforced layers). Worked 2 years with a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
 
 <h2><span><span class="hl">Exp</span>erience</span></h2>
 
@@ -82,8 +82,8 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="proj">
     <div class="row"><span class="proj-title">Architecture &amp; scalability</span></div>
     <ul>
-      <li><b>bitcastle workspace</b>: Nx monorepo of React micro-frontends (FX, MACS and MACS-AI built as independent Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Each app is split by domain (deposit, withdraw, wallet, KYC, orders) and layered: pages use hooks, hooks read Redux Toolkit / Saga slices, sagas call typed API modules. One Axios core with a separate client per backend (FX, PAMM, MACS-AI). Built MACS / MACS-AI features (order history, account selector, navigation) and a shared, unit-tested PAMM error resolver in the i18n package that maps backend error codes to translated messages.</li>
-      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19, designed to scale: lint-enforced dependency rules (apps depend on ui, data and util libraries, and util depends on nothing), separate server and client API layers for Server Components, MUI kept behind in-house wrappers (direct imports are lint errors), and code promoted to a versioned package (nx release, GitHub Packages) only when a second app needs it. BFF session auth (email, social, QR login), TradingView spot trading, a reusable real-time package over MQTT (ref-counted subscriptions, keep-alive), Playwright smoke tests per route on Nx-affected CI. Conventions documented for the team and its AI tools.</li>
+      <li><b>bitcastle workspace</b>: Nx monorepo of React micro-frontends (FX, MACS, MACS-AI as Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Apps are split by domain and layered: pages use hooks, hooks read Redux Toolkit / Saga slices, sagas call typed API modules. Built MACS / MACS-AI features and a shared, unit-tested PAMM error resolver that maps backend error codes to translated messages.</li>
+      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19: lint-enforced dependency rules between app, ui, data and util libraries, separate server and client API layers for Server Components, MUI behind in-house wrappers, and versioned packages (nx release) only when a second app needs them. BFF session auth (email, social, QR), TradingView spot trading, a reusable MQTT real-time package, Playwright smoke tests per route on Nx-affected CI.</li>
       <li><b>WebSocket streams</b> for balances, fees and FX rates (tick-rate feed) with safe JPY / USDT conversion of wallet totals.</li>
     </ul>
   </div>
@@ -92,7 +92,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Customer engagement, mobile &amp; team</span></div>
     <ul>
       <li>Points &amp; rewards (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) with deep links into the mobile app, campaigns and trading competitions (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, market-rates and economic-calendar pages with component and e2e tests, mobile-app web views (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), SSR metadata for JA / EN pages and GA conversion tracking.</li>
-      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules). A second agent (Codex) reviews each diff in a fresh context, tests run in a separate session, auth / payment changes hit a pre-push gate, and every merge gets human review. Interview Frontend candidates and review teammates' MRs.</li>
+      <li><b>Co-authored the team's AI-agent conventions</b> (AGENTS.md, coding rules). A second agent (Codex) reviews each diff in a fresh context, tests run in a separate session, auth / payment changes hit a pre-push gate, and every merge gets human review. Interview Frontend candidates and review teammates' MRs.</li>
     </ul>
   </div>
 </div>
@@ -121,10 +121,12 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <h2 class="avoid"><span><span class="hl">Ope</span>n Source</span></h2>
 <div class="entry avoid">
-  <div class="row"><span class="org">Ghostfolio · <a class="lk" href="https://github.com/ghostfolio/ghostfolio">github.com/ghostfolio/ghostfolio</a></span><span class="date">Nov 2026</span></div>
-  <div class="stack">Angular · Nx · TypeScript · RxJS · Jest</div>
+  <div class="row"><span class="org">Ghostfolio (~9.8k ★) · Bigcapital (~4.2k ★)</span><span class="date">Nov 2026</span></div>
+  <div class="stack">Angular · NestJS · TypeScript · Jest · wealth management and accounting apps</div>
   <ul>
-    <li>Open-source wealth-management platform (~9.8k ★). Contributed <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date in the markets overview and watchlist showed <b>one day early for users behind UTC</b>, because market data is stored at midnight UTC and rendered in local time. Converted it to the local calendar date in the data layer and added time-zone-specific Jest tests that fail without the fix.</li>
+    <li><b>Ghostfolio</b> <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date showed one day early for users behind UTC. Converted it to the local calendar date in the data layer, with time-zone Jest tests that fail without the fix.</li>
+    <li><b>Ghostfolio</b> <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8498">PR #8498</a>: imported dividends counted units bought on the ex-dividend date. The quantity now comes from the day before.</li>
+    <li><b>Bigcapital</b> <a class="lk" href="https://github.com/bigcapitalhq/bigcapital/pull/1779">PR #1779</a>: sales PDFs added tax to the line totals of tax-exclusive documents. Line totals now show amount minus discount.</li>
   </ul>
 </div>
 
