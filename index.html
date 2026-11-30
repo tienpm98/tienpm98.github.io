@@ -1,152 +1,313 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Pham Minh Tien — Frontend Developer (React, Next.js, Vue, Angular)">
-<title>Pham Minh Tien — Frontend Developer CV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pham Minh Tien · Frontend Developer</title>
+<meta name="description" content="Pham Minh Tien, Frontend Developer in Hanoi. React / Next.js, Angular, Vue / Nuxt, fintech. Click the computer to open my CV.">
+<meta property="og:title" content="Pham Minh Tien · Frontend Developer">
+<meta property="og:description" content="Click the computer to open my CV.">
+<meta property="og:image" content="https://tienpm98.github.io/assets/room.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
-@page { size: A4; margin: 13mm 15mm 12mm; }
-:root { --accent:#0395DE; --text:#333; --gray:#5d5d5d; --light:#999; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif; font-size:9.6pt; line-height:1.38; color:var(--text); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-header { text-align:center; margin-bottom:9pt; }
-.name { font-family:Roboto,sans-serif; font-size:29pt; line-height:1.05; letter-spacing:.5pt; }
-.name .first { font-weight:300; color:var(--gray); } .name .last { font-weight:700; color:#222; }
-.position { font-family:"Source Sans 3",sans-serif; font-variant:small-caps; letter-spacing:.8pt; color:var(--accent); font-size:10.5pt; margin-top:3pt; }
-.contact { font-size:8.8pt; color:var(--gray); margin-top:4pt; }
-.contact span+span::before { content:"|"; color:#bbb; margin:0 7pt; }
-h2 { font-family:Roboto,sans-serif; font-size:13.5pt; font-weight:700; color:#222; margin:11pt 0 5pt; display:flex; align-items:center; gap:7pt; break-after:avoid; }
-h2 .hl { color:var(--accent); } h2::after { content:""; flex:1; border-top:.9pt solid #aaa; }
-p.summary { margin:0; color:var(--gray); text-align:justify; }
-.entry { margin-bottom:7pt; }
-.row { display:flex; justify-content:space-between; align-items:baseline; gap:10pt; }
-.org { font-weight:700; font-size:10.6pt; color:#222; }
-.loc { font-style:italic; color:var(--accent); font-size:9pt; white-space:nowrap; }
-.role { font-variant:small-caps; color:var(--gray); font-size:9.6pt; letter-spacing:.3pt; }
-.date { font-style:italic; color:var(--light); font-size:8.8pt; white-space:nowrap; }
-.ctx { color:var(--gray); font-size:9pt; margin:1.5pt 0 2pt; }
-.proj { margin:4pt 0 0 0; }
-.proj > .row { break-after:avoid; }
-li { break-inside:avoid; }
-.proj-title { font-weight:600; color:#222; font-size:9.6pt; }
-.stack { color:var(--accent); font-size:8.5pt; }
-ul { margin:1.5pt 0 0; padding-left:12pt; }
-li { margin:0 0 1.4pt; color:#444; }
-li::marker { color:var(--accent); }
-b { font-weight:600; color:#222; }
-table.skills { width:100%; border-collapse:collapse; }
-table.skills td { vertical-align:top; padding:1.6pt 0; }
-table.skills td.k { width:20%; font-weight:700; color:#222; text-align:right; padding-right:10pt; }
-table.skills td.v { color:#444; }
-.avoid { break-inside:avoid; }
-a { color: inherit; text-decoration: none; } a:hover { color: var(--accent); }
-@media screen { body { max-width: 210mm; margin: 28px auto; padding: 0 18px; } }
-@media (max-width: 640px) { .name { font-size: 24pt; } .row { flex-wrap: wrap; gap: 2pt 10pt; } table.skills td { display: block; } table.skills td.k { text-align: left; width: auto; padding-top: 6pt; } }
-a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover { text-decoration:underline; }
-</style></head><body>
+  :root {
+    --ink: #1a1c2c; --navy: #333c57; --slate: #566c86; --mist: #94b0c2; --white: #f4f4f4;
+    --blue: #41a6f6; --cyan: #73eff7; --deep: #29366f; --royal: #3b5dc9; --red: #b13e53; --lime: #a7f070; --sand: #ffcd75;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--white); font-family: "VT323", ui-monospace, monospace; overflow: hidden; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  .stage { position: fixed; inset: 0; overflow: hidden; }
+  .scene { position: absolute; left: 0; top: 0; width: 256px; height: 144px; transform-origin: 0 0; }
+  .scene.animate { transition: transform 900ms cubic-bezier(.65, 0, .35, 1); }
+  .scene img { display: block; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; -webkit-user-drag: none; }
+  /* Hit area covers the whole desk set, the signifiers sit on the monitor */
+  .monitor { position: absolute; left: 104px; top: 46px; width: 62px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .monitor:focus-visible { outline: 1px dashed var(--cyan); outline-offset: 0; }
+  .screen-glow { position: absolute; left: 10px; top: 20px; width: 29px; height: 21px; pointer-events: none; animation: ring 1.6s ease-out infinite; }
+  .monitor:hover .screen-glow, .monitor:focus-visible .screen-glow { animation: none; box-shadow: 0 0 0 1px var(--cyan), 0 0 6px 2px rgba(115, 239, 247, .55); background: rgba(115, 239, 247, .14); }
+  .monitor .cursor { position: absolute; left: 16px; top: 33px; width: 2px; height: 2px; background: var(--white); animation: blink 1s steps(1) infinite; }
+  .arrow { position: absolute; left: 21px; top: 6px; width: 7px; height: 8px; animation: bob .9s steps(2) infinite; }
+  .arrow svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+  body.seen .arrow, body.is-zoomed .arrow, body.is-zoomed .screen-glow { display: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes bob { 50% { transform: translateY(2px); } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(115, 239, 247, .9); } 100% { box-shadow: 0 0 0 5px rgba(115, 239, 247, 0); } }
 
-<header>
-  <div class="name"><span class="first">Phạm Minh</span> <span class="last">Tiến</span></div>
-  <div class="position">Frontend Developer · Fintech &amp; Banking · Scalable Architecture · React / Next.js · Angular · Vue / Nuxt</div>
-  <div class="contact"><span><a href="mailto:phaminhtien2424@gmail.com">phaminhtien2424@gmail.com</a></span><span><a href="https://github.com/tienpm98">github.com/tienpm98</a></span><span>Hanoi, Vietnam</span><span><a href="vi.html">Tiếng Việt</a></span></div>
+  .hint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); margin: 0; font-size: 26px; text-shadow: 2px 2px 0 var(--ink); white-space: nowrap; transition: opacity .3s; }
+  .hint b { color: var(--cyan); font-weight: normal; }
+  .hint .coarse { display: none; }
+  @media (pointer: coarse) { .hint .fine { display: none; } .hint .coarse { display: inline; } }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-size: 22px; text-shadow: 2px 2px 0 var(--ink); transition: opacity .3s; }
+  .name { margin: 0; font-size: 26px; font-weight: normal; }
+  .name small { display: block; font-size: 20px; color: var(--mist); }
+  .skip { text-decoration: none; padding: 4px 10px; background: var(--navy); box-shadow: inset 0 0 0 2px var(--slate); }
+  .skip:hover, .skip:focus-visible { background: var(--royal); outline: none; }
+  .credit { position: fixed; right: 12px; bottom: 6px; margin: 0; font-size: 16px; color: var(--mist); transition: opacity .3s; }
+  body.is-zoomed .hint, body.is-zoomed .topbar, body.is-zoomed .credit { opacity: 0; }
+
+  /* Desktop inside the zoomed screen */
+  .desktop { position: fixed; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; background: var(--deep); background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 16px 16px; box-shadow: 0 0 0 4px var(--ink); opacity: 0; visibility: hidden; transition: opacity .25s; }
+  body.is-open .desktop { opacity: 1; visibility: visible; }
+  .titlebar { grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: .6em; padding: .2em .5em; background: var(--royal); }
+  .area { grid-row: 2; position: relative; min-height: 0; }
+  .taskbar { grid-row: 3; display: flex; justify-content: space-between; gap: 1em; padding: .15em .5em; background: var(--slate); font-size: .9em; }
+  .taskbar .tasks { display: flex; gap: .5em; overflow: hidden; }
+  .taskbar .tasks span { padding: 0 .4em; background: var(--navy); white-space: nowrap; }
+  .btn { display: inline-block; text-decoration: none; background: var(--navy); border: 0; box-shadow: inset 0 0 0 2px var(--slate); padding: .05em .5em; cursor: pointer; line-height: 1.2; }
+  .btn:hover, .btn:focus-visible { background: var(--ink); outline: none; }
+
+  .icons { display: flex; flex-direction: column; gap: .6em; padding: 1em; margin: 0; list-style: none; width: max-content; }
+  .compact .icons { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .2em; padding: .4em; width: auto; max-width: 100%; }
+  .compact .icon { width: 4.3em; font-size: .85em; }
+  button.icon { background: none; border: 0; color: inherit; }
+  .icon { display: grid; justify-items: center; gap: .3em; width: 5.6em; padding: .35em .2em; text-decoration: none; line-height: 1; text-align: center; cursor: pointer; }
+  .icon svg { width: calc(var(--ip, 3) * 14px); height: calc(var(--ip, 3) * 16px); shape-rendering: crispEdges; transition: transform .15s steps(2); }
+  .icon:hover svg, .icon:focus-visible svg { transform: translateY(calc(var(--ip, 3) * -1px)); }
+  .icon:hover span, .icon:focus-visible span { background: var(--royal); }
+  .icon:focus-visible { outline: 2px dashed var(--cyan); outline-offset: -2px; }
+
+  .win { position: absolute; display: grid; grid-template-rows: auto 1fr; background: var(--white); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), .3em .3em 0 rgba(0, 0, 0, .35); animation: pop .32s steps(5) both; }
+  .win[hidden] { display: none; }
+  .win-title { display: flex; align-items: center; justify-content: space-between; gap: .5em; padding: .1em .2em .1em .5em; background: var(--royal); color: var(--white); }
+  .win-title .actions { display: flex; gap: .3em; }
+  .win-body { min-height: 0; overflow: auto; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .hello { right: 1em; top: 1em; width: min(20em, 46%); }
+  .hello .win-body { padding: .6em .8em; line-height: 1.15; }
+  .hello p { margin: 0 0 .5em; }
+  .hello b { color: var(--royal); font-weight: normal; }
+  .viewer { inset: .6em .6em .6em 7em; }
+  .compact .viewer, .compact .hello { inset: .3em; width: auto; }
+  .viewer .win-body { position: relative; background: var(--navy); overflow: hidden; }
+  .viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--white); }
+  .loading { position: absolute; inset: 0; display: grid; place-content: center; gap: .6em; color: var(--white); text-align: center; }
+  .bar { width: min(18em, 70vw); height: 1em; padding: 2px; box-shadow: inset 0 0 0 2px var(--white); display: flex; gap: 2px; }
+  .bar i { flex: 1; background: var(--lime); visibility: hidden; }
+  .boot { position: absolute; inset: 0; z-index: 5; padding: .8em 1em; background: #0d0e16; color: var(--lime); line-height: 1.2; white-space: pre-wrap; cursor: pointer; }
+  .boot[hidden] { display: none; }
+  .boot .skip-boot { position: absolute; right: 1em; bottom: .6em; color: var(--mist); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene.animate { transition: none; }
+    .monitor .cursor, .win, .arrow, .screen-glow { animation: none; }
+    .screen-glow { box-shadow: 0 0 0 1px var(--cyan); }
+  }
+  @media (max-width: 600px) {
+    .hint { font-size: 22px; bottom: 18px; }
+    .name { font-size: 22px; } .name small { font-size: 17px; }
+    .credit { right: auto; left: 12px; bottom: auto; top: 64px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="scene" id="scene">
+    <img src="assets/room.png" width="256" height="144" alt="A pixel-art office: a desk with a computer, a plant, a chair, a bookshelf, a cat and a dog. Click the computer to open the CV.">
+    <button class="monitor" id="monitor" type="button" aria-label="Open the computer to see my CV"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 7 8"><path fill="#1a1c2c" d="M1 0h5v4h1v1H6v1H5v1H4v1H3V7H2V6H1V5H0V4h1z"/><path fill="#ffcd75" d="M2 1h3v4h1v0H5v1H4v1H3V6H2V5H1V4h1z"/></svg></span><span class="screen-glow"></span><span class="cursor"></span></button>
+  </div>
+</div>
+
+<header class="topbar" id="topbar">
+  <h1 class="name">Pham Minh Tien<small>Frontend Developer · Hanoi</small></h1>
+  <a class="skip" href="cv.html">Skip to CV →</a>
 </header>
+<p class="hint" id="hint"><span class="fine">Click the <b>computer</b> or press <b>Enter</b></span><span class="coarse">Tap the <b>computer</b></span></p>
+<p class="credit" id="credit">Pixel art: <a href="https://2dpig.itch.io/pixel-office">2dPig</a> (CC0)</p>
+<noscript><p class="hint"><a href="CV.pdf">Open CV.pdf</a> · <a href="cv.html">CV in HTML</a></p></noscript>
 
-<h2><span><span class="hl">Sum</span>mary</span></h2>
-<p class="summary">Frontend engineer with <b>6+ years</b> in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing fintech</b>: onboarding, deposits, withdrawals and transfers across 5 payment providers, OTP / 2FA and real-time balances for global and Japanese users. Strong on decimal-safe money UIs, session security and frontend architecture that scales (Nx monorepos, micro-frontends, lint-enforced layers). Worked 2 years with a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
-
-<h2><span><span class="hl">Exp</span>erience</span></h2>
-
-<div class="entry">
-  <div class="row"><span class="org">Blitz Labo (Cryptopie Labo Co., Ltd.)</span><span class="loc">Hanoi, Vietnam</span></div>
-  <div class="row"><span class="role">Frontend Developer</span><span class="date">Mar 2023 – Present</span></div>
-  <div class="ctx">Fintech company building <b>bitcastle</b> (<a class="lk" href="https://bitcastle.io">bitcastle.io</a>): crypto exchange, Earn and MT4/MT5 FX trading in one account. I work across three customer-facing apps: the <b>Exchange Web App</b> (<a class="lk" href="https://bitcastle.io/en">bitcastle.io</a>, Nuxt / Vue), the <b>FX Trading Portal for Japan</b> (<a class="lk" href="https://bitcastle.io/ja/fx/">bitcastle.io/ja/fx</a>, Next.js / React / TypeScript) and the <b>FX Partner Portal</b> (<a class="lk" href="https://fxpartner.bitcastle.io/ja">fxpartner.bitcastle.io</a>, Vue). Scrum team with PO, BA, designers, backend and QA.</div>
-  <div class="stack">Next.js 14 / 16 · React 18 / 19 · TypeScript · Nx monorepo · Module Federation · Redux Toolkit / Saga · Nuxt 2 · Vue 2 / 3 · MUI · Tailwind · BigNumber.js · MQTT / WebSocket · Jest · Playwright · GitLab CI</div>
-
-  <div class="proj">
-    <div class="row"><span class="proj-title">Payments &amp; money movement</span></div>
-    <ul>
-      <li><b>Integrated 5 payment providers</b>: Onramper and AlchemyPay card on-ramps (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), Sticpay e-wallet and Peska, plus JPY bank transfer. Multi-currency deposit / withdraw forms with fees and min/max limits from the API, quick-amount buttons and decimal-safe validation with BigNumber.js.</li>
-      <li><b>Internal transfers</b> between the exchange wallet, MT5 and futures. MT5 account opening (leverage, trading password), MT5 wallet with credit and the Web Trader (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>). Earn subscriptions, early redemption and order-history export (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>).</li>
-      <li><b>Statements &amp; partner reporting</b> on the FX Partner Portal: multi-level IB tree, commission simulator, client and reward reports with filters and CSV export, referral tracking. Commission charts in the internal Vue 3 admin. MACS / MACS-AI PAMM investment apps: invest, add / withdraw, orders and transaction history.</li>
+<section class="desktop" id="desktop" aria-label="Computer desktop" inert>
+  <div class="area" id="area">
+    <ul class="icons">
+      <li><a class="icon" href="CV.pdf" target="_blank" rel="noopener" data-viewer="CV.pdf"><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#f4f4f4" d="M1 1h9v14h-9zM10 4h3v11h-3zM10 3h1v1h-1zM11 4h1v0h-1z"/><path fill="#94b0c2" d="M9 1h1v3h-1zM10 3h3v1h-3z"/><path fill="#566c86" d="M3 4h5v1h-5zM3 6h4v1h-4z"/><path fill="#b13e53" d="M1 8h12v5h-12z"/><path fill="#f4f4f4" d="M2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM10 9h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#1a1c2c" d="M0 0h10v1h-10zM0 1h1v15h-1zM1 15h13v1h-13zM13 4h1v11h-1zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/></svg><span>CV.pdf</span></a></li>
+      <li><a class="icon" href="CV_VI.pdf" target="_blank" rel="noopener" data-viewer="CV_VI.pdf"><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#f4f4f4" d="M1 1h9v14h-9zM10 4h3v11h-3zM10 3h1v1h-1zM11 4h1v0h-1z"/><path fill="#94b0c2" d="M9 1h1v3h-1zM10 3h3v1h-3z"/><path fill="#566c86" d="M3 4h5v1h-5zM3 6h4v1h-4z"/><path fill="#b13e53" d="M1 8h12v5h-12z"/><path fill="#f4f4f4" d="M2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM10 9h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1z"/><path fill="#1a1c2c" d="M0 0h10v1h-10zM0 1h1v15h-1zM1 15h13v1h-13zM13 4h1v11h-1zM10 1h1v1h-1zM11 2h1v1h-1zM12 3h1v1h-1z"/></svg><span>CV_VI.pdf</span></a></li>
+      <li><a class="icon" href="https://github.com/tienpm98" target="_blank" rel="noopener"><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#f4f4f4" d="M3 2h1v1h1v1h4V3h1V2h1v4h1v4h-1v1h-1v1H9v2H5v-2H4v-1H3v-1H2V6h1z"/><path fill="#1a1c2c" d="M5 7h1v2H5zM8 7h1v2H8z"/><path fill="#566c86" d="M2 11h1v1H2zM3 12h1v1H3z"/></svg><span>GitHub</span></a></li>
+      <li><button class="icon" type="button" id="open-hello"><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#f4f4f4" d="M1 1h12v14H1z"/><path fill="#ffcd75" d="M1 1h12v3H1z"/><path fill="#566c86" d="M3 6h8v1H3zM3 8h7v1H3zM3 10h8v1H3zM3 12h5v1H3z"/><path fill="#1a1c2c" d="M0 0h14v1H0zM0 15h14v1H0zM0 1h1v14H0zM13 1h1v14h-1z"/></svg><span>hello.txt</span></button></li>
     </ul>
+
+    <article class="win hello" id="hello" hidden aria-labelledby="hello-title">
+      <div class="win-title"><span id="hello-title">hello.txt</span><button class="btn" type="button" data-close="hello" aria-label="Close hello.txt">×</button></div>
+      <div class="win-body">
+        <p>Hi, I'm <b>Tien</b>, a frontend developer in Hanoi.</p>
+        <p>6+ years with React / Next.js, Angular and Vue. Lately: fintech, payments, 2FA and real-time trading screens.</p>
+        <p>Open <b>CV.pdf</b> to read the rest.</p>
+      </div>
+    </article>
+
+    <article class="win viewer" id="viewer" hidden aria-labelledby="viewer-title">
+      <div class="win-title">
+        <span id="viewer-title">CV.pdf</span>
+        <span class="actions">
+          <a class="btn" id="viewer-tab" href="CV.pdf" target="_blank" rel="noopener">↗ New tab</a>
+          <a class="btn" id="viewer-dl" href="CV.pdf" download>⤓ Save</a>
+          <button class="btn" type="button" data-close="viewer" aria-label="Close the viewer">×</button>
+        </span>
+      </div>
+      <div class="win-body" id="viewer-body">
+        <div class="loading" id="loading"><span id="loading-text">Opening CV.pdf…</span><div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </article>
+
+    <div class="boot" id="boot" tabindex="-1" hidden><span id="boot-text"></span><span class="skip-boot">click to skip</span></div>
   </div>
+  <div class="taskbar"><span class="tasks" id="tasks"><span>Start</span></span><span id="clock">--:--</span></div>
+  <div class="titlebar"><span>tienpm98 · Desktop</span><button class="btn" id="back" type="button">← Back</button></div>
+</section>
 
-  <div class="proj">
-    <div class="row"><span class="proj-title">Onboarding, identity &amp; session security</span></div>
-    <ul>
-      <li><b>Quick Register</b>, the new sign-up flow switched on by backend config with the legacy flow kept isolated: OTP resend locked by a rate-limit countdown, email confirmation, account types (<a class="lk" href="https://bitcastle.io/ja/fx/account-type">/account-type</a>).</li>
-      <li><b>2FA / OTP step before every withdrawal</b> (incl. MT5), a platform-wide forced password reset with mandatory 2FA re-setup, and email OTP on the partner portal.</li>
-      <li><b>One shared token-refresh promise</b>, so parallel requests never refresh twice. Auth redirects kept out of the client-router cache. CMS HTML sanitised against XSS. Hashed client-side keys. Regular Node / library security upgrades.</li>
-    </ul>
-  </div>
+<script>
+(() => {
+  const W = 256, H = 144;
+  const SCREEN = { x: 118, y: 70, w: 21, h: 13 };      // monitor screen in room.png pixels
+  const FOCUS_X = 128;                                  // keep the desk centred when cropping
+  const ZOOM_MS = 900;
+  const BOOT = ['tienpm-OS 2.6 (pixel edition)', '', '> checking memory ........ 6 years OK', '> loading react, next, angular, vue ... OK', '> mounting fintech-ui ... OK', '> starting desktop'];
+  const $ = id => document.getElementById(id);
+  const scene = $('scene'), monitor = $('monitor'), desktop = $('desktop'), area = $('area');
+  const boot = $('boot'), bootText = $('boot-text'), hello = $('hello'), viewer = $('viewer');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const outside = [$('stage'), $('topbar'), $('hint'), $('credit')];
+  let zoomed = false, booted = false, session = 0, timers = [];
 
-  <div class="proj">
-    <div class="row"><span class="proj-title">Architecture &amp; scalability</span></div>
-    <ul>
-      <li><b>bitcastle workspace</b>: Nx monorepo of React micro-frontends (FX, MACS, MACS-AI as Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Apps are split by domain and layered: pages use hooks, hooks read Redux Toolkit / Saga slices, sagas call typed API modules. Built MACS / MACS-AI features and a shared, unit-tested PAMM error resolver that maps backend error codes to translated messages.</li>
-      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19: lint-enforced dependency rules between app, ui, data and util libraries, separate server and client API layers for Server Components, MUI behind in-house wrappers, and versioned packages (nx release) only when a second app needs them. BFF session auth (email, social, QR), TradingView spot trading, a reusable MQTT real-time package, Playwright smoke tests per route on Nx-affected CI.</li>
-      <li><b>WebSocket streams</b> for balances, fees and FX rates (tick-rate feed) with safe JPY / USDT conversion of wallet totals.</li>
-    </ul>
-  </div>
+  const later = (fn, ms) => { const s = session; timers.push(setTimeout(() => s === session && fn(), ms)); };
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
-  <div class="proj">
-    <div class="row"><span class="proj-title">Customer engagement, mobile &amp; team</span></div>
-    <ul>
-      <li>Points &amp; rewards (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) with deep links into the mobile app, campaigns and trading competitions (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, market-rates and economic-calendar pages with component and e2e tests, mobile-app web views (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), SSR metadata for JA / EN pages and GA conversion tracking.</li>
-      <li><b>Co-authored the team's AI-agent conventions</b> (AGENTS.md, coding rules). A second agent (Codex) reviews each diff in a fresh context, tests run in a separate session, auth / payment changes hit a pre-push gate, and every merge gets human review. Wrote 43 of the FX portal's ~120 test files (358 cases) on withdraw, fees, 2FA, sign-up and auth. Interview Frontend candidates and review teammates' MRs.</li>
-    </ul>
-  </div>
-</div>
+  // Room fit: whole scene on wide screens, cropped around the desk on tall ones.
+  function baseView() {
+    const vw = innerWidth, vh = innerHeight;
+    let k = Math.min(vw / W, vh / H);
+    if (vw / vh < 1.2) k = (vh * 0.62) / H;
+    if (k >= 2) k = Math.floor(k);
+    const crop = Math.min(0, Math.max(vw - W * k, vw / 2 - FOCUS_X * k));
+    return { k, x: W * k <= vw ? (vw - W * k) / 2 : crop, y: (vh - H * k) / 2 };
+  }
+  function zoomView() {
+    const vw = innerWidth, vh = innerHeight;
+    const k = Math.min((vw * 0.92) / SCREEN.w, (vh * 0.86) / SCREEN.h);
+    return { k, x: vw / 2 - (SCREEN.x + SCREEN.w / 2) * k, y: vh / 2 - (SCREEN.y + SCREEN.h / 2) * k };
+  }
+  const apply = v => { scene.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.k + ')'; };
+  function placeDesktop(v) {
+    const w = SCREEN.w * v.k, h = SCREEN.h * v.k;
+    Object.assign(desktop.style, { left: v.x + SCREEN.x * v.k + 'px', top: v.y + SCREEN.y * v.k + 'px', width: w + 'px', height: h + 'px', fontSize: Math.max(15, Math.min(30, w / 34)) + 'px' });
+    const compact = h < 320 || w < 520;
+    desktop.classList.toggle('compact', compact);
+    // whole-number icon pixels keep the pixel art crisp
+    desktop.style.setProperty('--ip', compact ? 2 : Math.max(2, Math.min(5, Math.floor(w / 260))));
+  }
+  const setOutsideInert = on => outside.forEach(el => { el.inert = on; });
 
-<div class="entry avoid">
-  <div class="row"><span class="org">VietkenTech</span><span class="loc">Hanoi, Vietnam</span></div>
-  <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
-  <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>. Specs, stand-ups, demos and code reviews in <b>English</b>.</div>
-  <div class="stack">React · TypeScript · GraphQL / Apollo Client · Next.js · Vue.js · Stencil (Web Components) · D3.js · DatoCMS</div>
-  <ul>
-    <li><b>Event booking platform</b> for a German business client (private): React + TypeScript + Apollo Client on GraphQL. Booking calendar with drag-and-drop rescheduling and capacity / time-slot conflict checks. Ticket export as PDF with QR code and a shareable link for guests. Real-time availability via GraphQL subscriptions. Role-based screens (admin, organiser, client). DE / EN. Generated types (GraphQL Code Generator), optimistic UI, Jest + React Testing Library.</li>
-    <li><b>Compado</b> (Berlin ad-tech, <a class="lk" href="https://compado.com">compado.com</a>): rebuilt comparison landing pages from Vue 2 as Stencil Web Components (rating cards, comparison rows, questionnaire funnel, lazy images), reviewed by the client's engineer.</li>
-    <li><b>V2X Magazine</b> (Next.js + DatoCMS, SSG with CMS preview) and Neimu CMS (React + D3 analytics dashboard: revenue, status, radar and donut charts).</li>
-  </ul>
-</div>
+  const iconList = desktop.querySelector('.icons');
+  function typeBoot(done) {
+    boot.hidden = false; bootText.textContent = '';
+    iconList.inert = true;
+    let i = 0;
+    const next = () => {
+      if (i >= BOOT.length) return later(done, 350);
+      bootText.textContent += BOOT[i++] + '\n';
+      later(next, i === 1 ? 260 : 170);
+    };
+    next();
+  }
+  function endBoot() {
+    boot.hidden = true; booted = true; iconList.inert = false;
+    if (!desktop.classList.contains('compact')) openWin(hello);
+    desktop.querySelector('.icon').focus();
+  }
+  function open() {
+    if (zoomed) return;
+    zoomed = true; session++;
+    document.body.classList.add('seen');
+    const v = zoomView();
+    placeDesktop(v);
+    document.body.classList.add('is-zoomed');
+    setOutsideInert(true);
+    scene.classList.add('animate');
+    apply(v);
+    const show = () => {
+      document.body.classList.add('is-open');
+      desktop.inert = false;
+      if (booted || reduced.matches) return endBoot();
+      typeBoot(endBoot);
+      boot.focus();
+    };
+    reduced.matches ? show() : later(show, ZOOM_MS);
+  }
+  function close() {
+    if (!zoomed) return;
+    zoomed = false; session++; clearTimers();
+    closeWin(viewer); boot.hidden = true; iconList.inert = false;
+    if (!booted) booted = true;
+    document.body.classList.remove('is-open', 'is-zoomed');
+    desktop.inert = true;
+    setOutsideInert(false);
+    apply(baseView());
+    monitor.focus();
+  }
 
-<div class="entry avoid">
-  <div class="row"><span class="org">Vietnam Artificial Intelligence Academy (AIA) · <a class="lk" href="https://aiacademy.edu.vn">aiacademy.edu.vn</a></span><span class="loc">Hanoi, Vietnam</span></div>
-  <div class="row"><span class="role">Frontend Developer (Angular)</span><span class="date">2018 – 2020</span></div>
-  <div class="ctx">Joined in my second year of university at my lecturer's invitation and worked full-time alongside my degree.</div>
-  <div class="stack">Angular · TypeScript · RxJS · Reactive Forms · SCSS · REST APIs</div>
-  <ul>
-    <li><b>SCA</b>, the institute's flagship platform (<a class="lk" href="https://aiacademy.edu.vn/product/he-thong-phan-tich-thong-tin-tren-mang-sca">product page</a>) for monitoring online news and social media for government and defence agencies. Built the Angular frontend: positive / negative sentiment dashboards, trend and topic analysis, AI summaries, multilingual news, opinion polling, tracking of target accounts and exportable reports.</li>
-    <li>Data dashboards for enterprise clients such as <b>Minh Phu Seafood Group</b>: data tables, charts and reactive forms on RxJS and REST APIs, with the AI/NLP and backend teams.</li>
-  </ul>
-</div>
+  const tasks = $('tasks');
+  function syncTasks() {
+    tasks.innerHTML = '<span>Start</span>';
+    [hello, viewer].forEach(w => { if (!w.hidden) { const s = document.createElement('span'); s.textContent = w.querySelector('.win-title span').textContent; tasks.append(s); } });
+  }
+  function openWin(win) { win.hidden = false; win.style.animation = 'none'; void win.offsetWidth; win.style.animation = ''; syncTasks(); }
+  function closeWin(win) {
+    if (win === viewer) { const f = viewer.querySelector('iframe'); if (f) f.remove(); }
+    win.hidden = true; syncTasks();
+  }
 
-<h2 class="avoid"><span><span class="hl">Ope</span>n Source</span></h2>
-<div class="entry avoid">
-  <div class="row"><span class="org">Ghostfolio (~9.8k ★) · Bigcapital (~4.2k ★)</span><span class="date">Nov 2026</span></div>
-  <div class="stack">Angular · NestJS · TypeScript · Jest · wealth management and accounting apps</div>
-  <ul>
-    <li><b>Ghostfolio</b> <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date showed one day early for users behind UTC. Converted it to the local calendar date in the data layer, with time-zone Jest tests that fail without the fix.</li>
-    <li><b>Ghostfolio</b> <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8498">PR #8498</a>: imported dividends counted units bought on the ex-dividend date. The quantity now comes from the day before.</li>
-    <li><b>Bigcapital</b> <a class="lk" href="https://github.com/bigcapitalhq/bigcapital/pull/1779">PR #1779</a>: sales PDFs added tax to the line totals of tax-exclusive documents. Line totals now show amount minus discount.</li>
-  </ul>
-</div>
+  const inlinePdf = () => navigator.pdfViewerEnabled !== false && !desktop.classList.contains('compact') && matchMedia('(pointer: fine)').matches;
+  function openViewer(file) {
+    $('viewer-title').textContent = file + ' · PDF Viewer';
+    $('viewer-tab').href = file; $('viewer-dl').href = file;
+    $('loading-text').textContent = 'Opening ' + file + '…';
+    const bars = viewer.querySelectorAll('.bar i');
+    bars.forEach(b => { b.style.visibility = 'hidden'; });
+    $('loading').hidden = false;
+    closeWin(viewer); openWin(viewer);
+    hello.hidden = true; syncTasks();
+    const step = reduced.matches ? 0 : 55;
+    bars.forEach((b, i) => later(() => { b.style.visibility = 'visible'; }, 150 + i * step));
+    later(() => {
+      const f = document.createElement('iframe');
+      f.title = file; f.src = file + '#view=FitH';
+      $('viewer-body').append(f);
+      $('loading').hidden = true;
+    }, 250 + bars.length * step);
+    viewer.querySelector('[data-close]').focus();
+  }
 
-<h2 class="avoid"><span><span class="hl">Ski</span>lls</span></h2>
-<table class="skills avoid">
-  <tr><td class="k">Core stack</td><td class="v">TypeScript, JavaScript (ES6+, OOP), HTML5, CSS3 / SCSS, React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil</td></tr>
-  <tr><td class="k">Architecture</td><td class="v">Nx monorepo, Module Federation micro-frontends, layered API / model / state / UI, lint-enforced boundaries, versioned shared packages, BFF, SSR / RSC</td></tr>
-  <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
-  <tr><td class="k">Financial UI</td><td class="v">Deposit / withdraw / transfer, payment providers, OTP / 2FA, decimal-safe amounts, statements / CSV</td></tr>
-  <tr><td class="k">Security</td><td class="v">Token refresh and sessions, BFF auth, XSS sanitisation, input validation, dependency upgrades</td></tr>
-  <tr><td class="k">UI &amp; Quality</td><td class="v">MUI, Tailwind, Storybook, Figma-to-code, i18n (VI / EN / JA), Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
-  <tr><td class="k">AI tooling</td><td class="v">Claude Code (skills, subagents, hooks), Codex, MCP (Jira, Figma, Playwright)</td></tr>
-  <tr><td class="k">Languages</td><td class="v">Vietnamese (native), English (professional working proficiency), Agile / Scrum</td></tr>
-</table>
-
-<h2 class="avoid"><span><span class="hl">Edu</span>cation</span></h2>
-<div class="entry avoid">
-  <div class="row"><span class="org">Le Quy Don Technical University (Military Technical Academy)</span><span class="loc">Hanoi, Vietnam</span></div>
-  <div class="row"><span class="role">Engineer's Degree in Computer Science · Faculty of Information Technology</span><span class="date">Graduated 2021</span></div>
-</div>
-
-</body></html>
+  desktop.addEventListener('click', e => {
+    const icon = e.target.closest('[data-viewer]');
+    if (icon && inlinePdf()) { e.preventDefault(); openViewer(icon.dataset.viewer); return; }
+    const closer = e.target.closest('[data-close]');
+    if (closer) { closeWin($(closer.dataset.close)); desktop.querySelector('.icon').focus(); }
+  });
+  $('open-hello').addEventListener('click', () => openWin(hello));
+  boot.addEventListener('click', () => { clearTimers(); endBoot(); });
+  monitor.addEventListener('click', open);
+  $('back').addEventListener('click', close);
+  addEventListener('keydown', e => {
+    const onControl = e.target.closest && e.target.closest('a, button, input, textarea');
+    if (!zoomed && e.key === 'Enter' && !onControl) { e.preventDefault(); open(); return; }
+    if (e.key !== 'Escape' || !zoomed) return;
+    if (!boot.hidden) { clearTimers(); endBoot(); return; }
+    if (!viewer.hidden) { closeWin(viewer); desktop.querySelector('.icon').focus(); return; }
+    close();
+  });
+  addEventListener('resize', () => {
+    scene.classList.remove('animate');
+    const v = zoomed ? zoomView() : baseView();
+    apply(v);
+    if (zoomed) placeDesktop(v);
+  });
+  const tick = () => { const d = new Date(); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  tick(); setInterval(tick, 15000);
+  apply(baseView());
+})();
+</script>
+</body>
+</html>
