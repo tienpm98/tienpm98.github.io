@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%231a1c2c%22%20d%3D%22M1%202h14v10H1z%22%2F%3E%3Cpath%20fill%3D%22%233b5dc9%22%20d%3D%22M2%203h12v8H2z%22%2F%3E%3Cpath%20fill%3D%22%2373eff7%22%20d%3D%22M3%205h2v2H3z%22%2F%3E%3Cpath%20fill%3D%22%23a7f070%22%20d%3D%22M6%205h2v2H6z%22%2F%3E%3Cpath%20fill%3D%22%23566c86%22%20d%3D%22M6%2012h4v1H6zM4%2013h8v1H4z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Be+Vietnam+Pro:wght@400;600&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
   :root {
     --ink: #1a1c2c; --navy: #333c57; --slate: #566c86; --mist: #94b0c2; --white: #f4f4f4;
@@ -27,6 +27,8 @@
   .scene img { display: block; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; -webkit-user-drag: none; }
   /* Hit area covers the whole desk set, the signifiers sit on the monitor */
   .monitor { position: absolute; left: 98px; top: 46px; width: 70px; height: 62px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .cat { position: absolute; left: 167px; top: 115px; width: 19px; height: 15px; image-rendering: pixelated; pointer-events: none; }
+  .wallclock { position: absolute; left: 119px; top: 14px; width: 19px; height: 6px; image-rendering: pixelated; }
   .monitor:focus-visible { outline: 1px dashed var(--cyan); outline-offset: 0; }
   .screen-glow { position: absolute; left: 16px; top: 20px; width: 29px; height: 21px; pointer-events: none; animation: ring 1.6s ease-out infinite; }
   .monitor:hover .screen-glow, .monitor:focus-visible .screen-glow { animation: none; box-shadow: 0 0 0 1px var(--cyan), 0 0 6px 2px rgba(115, 239, 247, .55); background: rgba(115, 239, 247, .14); }
@@ -92,35 +94,47 @@
   .hello { right: 1em; top: 1em; width: min(20em, 46%); }
   .hello .win-body { margin: 0 .2em .2em; padding: .4em .6em; background: var(--white); box-shadow: inset 0 0 0 var(--p) var(--mist); font-size: 1.05em; line-height: 1.3; }
   .hello p { margin: 0 0 .5em; }
-  .viewer { inset: .6em .6em .6em 7em; }
+  .viewer { inset: .5em; }
   .compact .viewer, .compact .hello { inset: .3em; width: auto; }
+  .compact .viewer { position: fixed; inset: 0; z-index: 20; border-width: 0 var(--p) var(--p); font-size: 16px; }
   .viewer .win-body { position: relative; margin: 0 .2em .2em; background: var(--navy); overflow: hidden; }
-  .doc { position: absolute; inset: 0; overflow: auto; padding: 1em 1.4em 1.6em; background: var(--white); color: var(--ink); font-size: 1.1em; line-height: 1.22; }
-  .doc header { text-align: left; margin-bottom: .4em; }
-  .doc .name { margin: 0; font-size: 2.3em; line-height: 1; color: var(--royal); }
-  .doc .name .last { color: var(--ink); }
-  .doc .position { margin: .2em 0; color: var(--royal); }
-  .doc .contact { display: flex; flex-wrap: wrap; gap: 0 .8em; color: var(--slate); }
+  /* CV reader: calm paper page inside the pixel window */
+  .doc { position: absolute; inset: 0; overflow: auto; background: var(--mist); scroll-behavior: smooth; font-size: clamp(13px, 1.1vw, 16px); }
+  .doc .page { max-width: 46em; margin: 1.4em auto 2.4em; padding: 2.2em 2.6em 2.6em; background: #fff; color: #2a2d3a; box-shadow: var(--p) var(--p) 0 var(--slate); font-family: "Be Vietnam Pro", system-ui, sans-serif; line-height: 1.6; }
+  .compact .doc .page { margin: 0; padding: 1.2em 1.1em 1.6em; box-shadow: none; }
+  .doc header { margin: 0 0 .4em; text-align: left; }
+  .doc .name { margin: 0; font-family: "VT323", monospace; font-size: 2.9em; font-weight: normal; line-height: 1; color: var(--ink); }
+  .doc .name .last { color: var(--royal); }
+  .doc .position { margin: .35em 0 .2em; font-size: .9em; color: var(--royal); font-variant: normal; letter-spacing: .01em; }
+  .doc .contact { display: flex; flex-wrap: wrap; gap: .1em .9em; font-size: .88em; color: #6b7080; }
+  .doc .contact span::before { content: none !important; }
   .doc .contact a[href$=".html"] { display: none; }
-  .doc h2 { display: inline-block; margin: 1.1em 0 .5em; padding: 0 .4em; font-size: 1.35em; font-weight: normal; color: var(--white); background: var(--royal); box-shadow: var(--p) var(--p) 0 var(--deep); }
+  .doc h2 { display: flex; align-items: center; gap: .5em; margin: 2em 0 .7em; font-family: "VT323", monospace; font-size: 1.75em; font-weight: normal; line-height: 1; color: var(--ink); }
+  .doc h2::before { content: ""; width: .32em; height: .32em; background: var(--royal); flex: none; }
+  .doc h2::after { content: ""; flex: 1; height: 2px; background: #e3e6ee; }
   .doc h2 span { color: inherit !important; }
-  .doc .summary { margin: .3em 0; }
-  .doc .entry { margin: .5em 0 .9em; }
-  .doc .row { display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; }
-  .doc .org { font-size: 1.2em; }
-  .doc .loc, .doc .date { color: var(--slate); }
-  .doc .role { color: var(--royal); }
-  .doc .ctx { margin: .15em 0; color: var(--navy); }
-  .doc .stack, .doc .ghsub { margin: .15em 0; color: #257179; }
-  .doc h3, .doc .sub { margin: .6em 0 .2em; font-size: 1.05em; font-weight: normal; color: var(--deep); }
-  .doc ul { margin: .2em 0; padding-left: 1.2em; list-style: square; }
-  .doc li { margin: .15em 0; }
+  .doc .summary { margin: 0; color: #3a3e4d; text-align: left; }
+  .doc .entry { margin: 0 0 1.6em; }
+  .doc .row { display: flex; justify-content: space-between; align-items: baseline; gap: .2em 1em; flex-wrap: wrap; }
+  .doc .org { font-size: 1.05em; font-weight: 600; color: var(--ink); }
+  .doc .role { font-size: .92em; color: var(--royal); font-variant: normal; letter-spacing: 0; }
+  .doc .loc, .doc .date { font-size: .85em; font-style: normal; color: #8a8fa3; }
+  .doc .ctx { margin: .35em 0 .5em; font-size: .92em; color: #5b6070; }
+  .doc .stack { display: flex; flex-wrap: wrap; gap: .3em; margin: .5em 0 .8em; }
+  .doc .stack span { padding: .05em .5em; font-size: .78em; color: var(--royal); background: #edf1fc; }
+  .doc h3, .doc .sub, .doc .proj-title { display: block; margin: 1.1em 0 .3em; font-size: .78em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6b7080; }
+  .doc ul { margin: .2em 0; padding-left: 1.1em; list-style: square; }
+  .doc li { margin: 0 0 .55em; color: #3a3e4d; }
   .doc li::marker { color: var(--royal); }
-  .doc b, .doc strong { font-weight: normal; color: var(--deep); background: rgba(65, 166, 246, .16); }
-  .doc a { color: var(--royal); }
-  .doc table { border-collapse: collapse; }
-  .doc td { padding: .1em .8em .1em 0; vertical-align: top; }
-  .doc td.k { color: var(--royal); white-space: nowrap; }
+  .doc b, .doc strong { font-weight: 600; color: var(--ink); background: none; }
+  .doc a { color: var(--royal); text-decoration: none; }
+  .doc a:hover { text-decoration: underline; }
+  .doc table { width: 100%; border-collapse: collapse; }
+  .doc tr + tr td { border-top: 1px solid #eceef3; }
+  .doc td { padding: .55em 1em .55em 0; vertical-align: top; color: #3a3e4d; }
+  .doc td.k { width: 9.5em; font-weight: 600; color: var(--ink); text-align: left; white-space: normal; }
+  .compact .doc td { display: block; padding: .2em 0; border: 0; }
+  .compact .doc td.k { width: auto; padding-top: .7em; }
   .viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--white); }
   .loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6em; color: var(--white); font-size: 1.1em; }
   .bar { width: min(16em, 60vw); height: 1.1em; padding: var(--p); box-shadow: inset 0 0 0 var(--p) var(--white); display: flex; gap: var(--p); }
@@ -186,6 +200,8 @@
 <div class="stage" id="stage">
   <div class="scene" id="scene">
     <img src="assets/room.png" width="256" height="144" alt="A pixel-art office: a desk with a computer, a plant, a chair, a bookshelf, a cat and a dog. Click the computer to open the CV.">
+    <canvas class="cat" id="cat" width="19" height="15" aria-hidden="true"></canvas>
+    <canvas class="wallclock" id="wallclock" width="19" height="6" aria-hidden="true"></canvas>
     <button class="monitor" id="monitor" type="button" aria-label="Open the computer to see my CV"><span class="arrow" aria-hidden="true"><svg viewBox="0 0 7 8"><path fill="#1a1c2c" d="M1 0h5v4h1v1H6v1H5v1H4v1H3V7H2V6H1V5H0V4h1z"/><path fill="#ffcd75" d="M2 1h3v4h1v0H5v1H4v1H3V6H2V5H1V4h1z"/></svg></span><span class="screen-glow"></span><span class="cursor"></span></button>
   </div>
 </div>
@@ -367,7 +383,13 @@
     html.querySelectorAll('script, style, link, meta').forEach(n => n.remove());
     html.querySelectorAll('[style]').forEach(n => n.removeAttribute('style'));
     html.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
-    return (docCache[file] = html.body.innerHTML);
+    // one chip per technology on the stack lines
+    html.querySelectorAll('.stack').forEach(s => {
+      const parts = s.textContent.split('·').map(t => t.trim()).filter(Boolean);
+      s.textContent = '';
+      parts.forEach(t => { const c = html.createElement('span'); c.textContent = t; s.append(c); });
+    });
+    return (docCache[file] = '<div class="page">' + html.body.innerHTML + '</div>');
   }
   function openViewer(file) {
     $('viewer-title').textContent = file + ' - Reader';
@@ -429,8 +451,52 @@
     apply(v);
     if (zoomed) placeDesktop(v);
   });
-  const tick = () => { const d = new Date(); $('clock').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
-  tick(); setInterval(tick, 15000);
+  // Black cat: static body from the 2dPig sprite, tail redrawn in a few frames so it wags.
+  (function cat() {
+    const g = $('cat').getContext('2d');
+    const PAL = { A: '#1a1c2c', B: '#b13e53', C: '#ef7d57', D: '#38b764', E: '#a7f070' };
+    const BODY = ["..................","..A...AA..........","..AA..ABA.........","..AAAAACA.........",".AAAAAAAA.........",".ADEAADEAAA.......",".AAEAAAEAAA.......",".ADEAADEAAAA......",".AAAAAAAAAAA......","..AAAAAAAAAA......",".....AAAAAAAA.....","......AAAAAAA.....","......AAAAAAA.....",".....AAAAAAA......",".................."];
+    const TAILS = [
+      [[14,2],[15,2],[13,3],[14,3],[16,3],[13,4],[16,4],[13,5],[15,5],[16,5],[13,6],[13,7],[13,8],[14,8],[14,9]],
+      [[16,2],[17,2],[15,3],[16,3],[18,3],[15,4],[18,4],[14,5],[17,5],[18,5],[14,6],[13,7],[13,8],[14,8],[14,9]],
+      [[14,3],[15,3],[13,4],[16,4],[13,5],[16,5],[13,6],[15,6],[16,6],[13,7],[13,8],[14,8],[14,9]],
+    ];
+    const SEQ = [0, 1, 0, 2, 0, 1, 0, 2, 0, 0, 0, 0];
+    let i = 0;
+    function draw(frame) {
+      g.clearRect(0, 0, 19, 15);
+      BODY.forEach((row, y) => [...row].forEach((c, x) => { if (PAL[c]) { g.fillStyle = PAL[c]; g.fillRect(x, y, 1, 1); } }));
+      g.fillStyle = PAL.A;
+      TAILS[frame].forEach(([x, y]) => g.fillRect(x, y, 1, 1));
+    }
+    draw(0);
+    if (!reduced.matches) setInterval(() => draw(SEQ[i++ % SEQ.length]), 220);
+  })();
+
+  // Clocks follow the server: the Date header of a HEAD request gives the offset to the device clock.
+  let offset = 0;
+  async function syncTime() {
+    try {
+      const t0 = Date.now();
+      const res = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+      const t1 = Date.now(), server = Date.parse(res.headers.get('Date'));
+      if (!Number.isNaN(server)) offset = server + 500 - (t0 + t1) / 2;   // header has 1 s resolution
+    } catch { /* keep the device clock */ }
+  }
+  const now = () => new Date(Date.now() + offset);
+  const GLYPHS = { 0: ['###','#.#','#.#','###'], 1: ['##.','.#.','.#.','###'], 2: ['###','.##','#..','###'], 3: ['###','.##','..#','###'], 4: ['#.#','#.#','###','..#'],
+    5: ['###','##.','..#','###'], 6: ['#..','###','#.#','###'], 7: ['###','..#','.#.','.#.'], 8: ['###','###','#.#','###'], 9: ['###','#.#','###','..#'] };
+  const wall = $('wallclock').getContext('2d');
+  function drawWall(d) {
+    wall.fillStyle = '#1a1c2c'; wall.fillRect(0, 0, 19, 6);
+    wall.fillStyle = '#b13e53';
+    const digits = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    [1, 5, 11, 15].forEach((x0, i) => GLYPHS[digits[i]].forEach((row, y) => [...row].forEach((c, x) => { if (c === '#') wall.fillRect(x0 + x, 1 + y, 1, 1); })));
+    if (d.getSeconds() % 2 === 0) { wall.fillRect(9, 2, 1, 1); wall.fillRect(9, 4, 1, 1); }
+  }
+  const tick = () => { const d = now(); drawWall(d); $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  tick(); setInterval(tick, 1000);
+  syncTime().then(tick); setInterval(syncTime, 10 * 60 * 1000);
   // Pixel wallpaper: sky bands, clouds and two hills drawn at 160x90, scaled with pixelated rendering.
   (function wallpaper() {
     const c = document.createElement('canvas'); c.width = 160; c.height = 90;
