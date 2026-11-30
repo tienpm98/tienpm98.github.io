@@ -65,8 +65,8 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Payments &amp; money movement</span></div>
     <ul>
       <li><b>Integrated 5 payment providers</b>: Onramper and AlchemyPay card on-ramps (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), Sticpay e-wallet and Peska, plus JPY bank transfer. Multi-currency deposit / withdraw forms with fees and min/max limits from the API, quick-amount buttons and decimal-safe validation with BigNumber.js.</li>
-      <li><b>Internal transfers</b> between the exchange wallet, MT5 and futures; MT5 account opening (leverage, trading password), MT5 wallet with credit and the Web Trader (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>); Earn subscriptions, early redemption and order-history export (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>).</li>
-      <li><b>Statements &amp; partner reporting</b> on the FX Partner Portal: multi-level IB tree, commission simulator, client and reward reports with filters and CSV export, referral tracking; commission charts in the internal Vue 3 admin. MACS / MACS-AI PAMM investment apps: invest, add / withdraw, orders and transaction history.</li>
+      <li><b>Internal transfers</b> between the exchange wallet, MT5 and futures. MT5 account opening (leverage, trading password), MT5 wallet with credit and the Web Trader (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>). Earn subscriptions, early redemption and order-history export (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>).</li>
+      <li><b>Statements &amp; partner reporting</b> on the FX Partner Portal: multi-level IB tree, commission simulator, client and reward reports with filters and CSV export, referral tracking. Commission charts in the internal Vue 3 admin. MACS / MACS-AI PAMM investment apps: invest, add / withdraw, orders and transaction history.</li>
     </ul>
   </div>
 
@@ -75,7 +75,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <ul>
       <li><b>Quick Register</b>, the new sign-up flow switched on by backend config with the legacy flow kept isolated: OTP resend locked by a rate-limit countdown, email confirmation, account types (<a class="lk" href="https://bitcastle.io/ja/fx/account-type">/account-type</a>).</li>
       <li><b>2FA / OTP step before every withdrawal</b> (incl. MT5), a platform-wide forced password reset with mandatory 2FA re-setup, and email OTP on the partner portal.</li>
-      <li><b>One shared token-refresh promise</b>, so parallel requests never refresh twice; auth redirects kept out of the client-router cache; CMS HTML sanitised against XSS; hashed client-side keys; regular Node / library security upgrades.</li>
+      <li><b>One shared token-refresh promise</b>, so parallel requests never refresh twice. Auth redirects kept out of the client-router cache. CMS HTML sanitised against XSS. Hashed client-side keys. Regular Node / library security upgrades.</li>
     </ul>
   </div>
 
@@ -83,7 +83,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Architecture &amp; scalability</span></div>
     <ul>
       <li><b>bitcastle workspace</b>: Nx monorepo of React micro-frontends (FX, MACS and MACS-AI built as independent Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Each app is split by domain (deposit, withdraw, wallet, KYC, orders) and layered: pages use hooks, hooks read Redux Toolkit / Saga slices, sagas call typed API modules. One Axios core with a separate client per backend (FX, PAMM, MACS-AI). Built MACS / MACS-AI features (order history, account selector, navigation) and a shared, unit-tested PAMM error resolver in the i18n package that maps backend error codes to translated messages.</li>
-      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19, designed to scale: lint-enforced dependency rules (apps depend on ui, data and util libraries; util depends on nothing), separate server and client API layers for Server Components, MUI kept behind in-house wrappers (direct imports are lint errors), and code promoted to a versioned package (nx release, GitHub Packages) only when a second app needs it. BFF session auth (email, social, QR login), TradingView spot trading, a reusable real-time package over MQTT (ref-counted subscriptions, keep-alive), Playwright smoke tests per route on Nx-affected CI; conventions documented for the team and its AI tools.</li>
+      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19, designed to scale: lint-enforced dependency rules (apps depend on ui, data and util libraries, and util depends on nothing), separate server and client API layers for Server Components, MUI kept behind in-house wrappers (direct imports are lint errors), and code promoted to a versioned package (nx release, GitHub Packages) only when a second app needs it. BFF session auth (email, social, QR login), TradingView spot trading, a reusable real-time package over MQTT (ref-counted subscriptions, keep-alive), Playwright smoke tests per route on Nx-affected CI. Conventions documented for the team and its AI tools.</li>
       <li><b>WebSocket streams</b> for balances, fees and FX rates (tick-rate feed) with safe JPY / USDT conversion of wallet totals.</li>
     </ul>
   </div>
@@ -92,7 +92,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Customer engagement, mobile &amp; team</span></div>
     <ul>
       <li>Points &amp; rewards (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) with deep links into the mobile app, campaigns and trading competitions (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, market-rates and economic-calendar pages with component and e2e tests, mobile-app web views (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), SSR metadata for JA / EN pages and GA conversion tracking.</li>
-      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules); every merge gets human review plus two AI reviews, with a pre-push gate on auth / payment changes. Interview Frontend candidates; review teammates' MRs.</li>
+      <li>Co-authored the team's AI-agent conventions (AGENTS.md, coding rules). Every merge gets human review plus two AI reviews, with a pre-push gate on auth / payment changes. Interview Frontend candidates and review teammates' MRs.</li>
     </ul>
   </div>
 </div>
@@ -100,10 +100,10 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 <div class="entry avoid">
   <div class="row"><span class="org">VietkenTech</span><span class="loc">Hanoi, Vietnam</span></div>
   <div class="row"><span class="role">Frontend Developer</span><span class="date">2020 – 2022</span></div>
-  <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>; specs, stand-ups, demos and code reviews in <b>English</b>.</div>
+  <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>. Specs, stand-ups, demos and code reviews in <b>English</b>.</div>
   <div class="stack">React · TypeScript · GraphQL / Apollo Client · Next.js · Vue.js · Stencil (Web Components) · D3.js · DatoCMS</div>
   <ul>
-    <li><b>Event booking platform</b> for a German business client (private): React + TypeScript + Apollo Client on GraphQL. Booking calendar with drag-and-drop rescheduling and capacity / time-slot conflict checks; ticket export as PDF with QR code and a shareable link for guests; real-time availability via GraphQL subscriptions; role-based screens (admin, organiser, client); DE / EN. Generated types (GraphQL Code Generator), optimistic UI, Jest + React Testing Library.</li>
+    <li><b>Event booking platform</b> for a German business client (private): React + TypeScript + Apollo Client on GraphQL. Booking calendar with drag-and-drop rescheduling and capacity / time-slot conflict checks. Ticket export as PDF with QR code and a shareable link for guests. Real-time availability via GraphQL subscriptions. Role-based screens (admin, organiser, client). DE / EN. Generated types (GraphQL Code Generator), optimistic UI, Jest + React Testing Library.</li>
     <li><b>Compado</b> (Berlin ad-tech, <a class="lk" href="https://compado.com">compado.com</a>): rebuilt comparison landing pages from Vue 2 as Stencil Web Components (rating cards, comparison rows, questionnaire funnel, lazy images), reviewed by the client's engineer.</li>
     <li><b>V2X Magazine</b> (Next.js + DatoCMS, SSG with CMS preview) and Neimu CMS (React + D3 analytics dashboard: revenue, status, radar and donut charts).</li>
   </ul>
@@ -130,14 +130,14 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <h2 class="avoid"><span><span class="hl">Ski</span>lls</span></h2>
 <table class="skills avoid">
-  <tr><td class="k">Frameworks</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components); TypeScript, JavaScript, HTML5, SCSS</td></tr>
+  <tr><td class="k">Frameworks</td><td class="v">React 18 / 19, Next.js 14 / 16 (SSR, App Router), Angular + RxJS, Vue 2 / 3, Nuxt 2, Stencil (Web Components), TypeScript, JavaScript, HTML5, SCSS</td></tr>
   <tr><td class="k">Architecture</td><td class="v">Nx monorepo, Module Federation micro-frontends, layered API / model / state / UI, lint-enforced boundaries, versioned shared packages, BFF, SSR / RSC</td></tr>
   <tr><td class="k">State &amp; Data</td><td class="v">Redux Toolkit, Redux-Saga, Vuex, GraphQL / Apollo, REST / Axios, MQTT / WebSocket, BigNumber.js</td></tr>
   <tr><td class="k">Financial UI</td><td class="v">Deposit / withdraw / transfer, payment providers, OTP / 2FA, decimal-safe amounts, statements / CSV</td></tr>
   <tr><td class="k">Security</td><td class="v">Token refresh and sessions, BFF auth, XSS sanitisation, input validation, dependency upgrades</td></tr>
-  <tr><td class="k">UI &amp; Quality</td><td class="v">MUI, Tailwind, Storybook, Figma-to-code, i18n (VI / EN / JA); Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
+  <tr><td class="k">UI &amp; Quality</td><td class="v">MUI, Tailwind, Storybook, Figma-to-code, i18n (VI / EN / JA), Jest, Vitest, Playwright, ESLint, Husky, Docker, GitLab CI</td></tr>
   <tr><td class="k">AI tooling</td><td class="v">Claude Code, Codex, MCP (Figma, Jira / Confluence), always with human code review</td></tr>
-  <tr><td class="k">Languages</td><td class="v">Vietnamese (native), English (professional working proficiency); Agile / Scrum</td></tr>
+  <tr><td class="k">Languages</td><td class="v">Vietnamese (native), English (professional working proficiency), Agile / Scrum</td></tr>
 </table>
 
 <h2 class="avoid"><span><span class="hl">Edu</span>cation</span></h2>
