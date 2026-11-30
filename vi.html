@@ -68,7 +68,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <ul>
       <li><b>Tích hợp 5 cổng thanh toán</b>: Onramper và AlchemyPay mua crypto bằng thẻ (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), ví điện tử Sticpay và Peska, cùng chuyển khoản ngân hàng JPY. Form nạp / rút đa tiền tệ với phí và hạn mức min/max lấy từ API, nút chọn nhanh số tiền và validate số tiền không sai số thập phân bằng BigNumber.js.</li>
       <li><b>Chuyển tiền nội bộ</b> giữa ví sàn, MT5 và futures. Mở tài khoản MT5 (đòn bẩy, mật khẩu giao dịch), ví MT5 có credit và Web Trader (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>). Đăng ký Earn, rút trước hạn và xuất lịch sử lệnh (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>).</li>
-      <li><b>Sao kê &amp; báo cáo đối tác</b> trên Cổng đối tác FX: cây IB nhiều cấp, công cụ mô phỏng hoa hồng, báo cáo khách hàng và thưởng có bộ lọc và xuất CSV, theo dõi link giới thiệu. Biểu đồ hoa hồng trên trang admin Vue 3 nội bộ. Ứng dụng đầu tư PAMM MACS / MACS-AI: đầu tư, nạp / rút, lệnh và lịch sử giao dịch.</li>
+      <li><b>Sao kê &amp; báo cáo đối tác</b> trên Cổng đối tác FX, nơi tôi viết khoảng 60% commit frontend: cây IB nhiều cấp, công cụ mô phỏng hoa hồng, báo cáo khách hàng và thưởng có bộ lọc và xuất CSV, theo dõi link giới thiệu. Biểu đồ hoa hồng trên trang admin Vue 3 nội bộ. Ứng dụng đầu tư PAMM MACS / MACS-AI: đầu tư, nạp / rút, lệnh và lịch sử giao dịch.</li>
     </ul>
   </div>
 
@@ -94,7 +94,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Tương tác khách hàng, mobile &amp; team</span></div>
     <ul>
       <li>Hệ thống điểm thưởng (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) có deep link vào app mobile, campaign và giải đấu giao dịch (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), thông báo có chế độ khách, trang tỷ giá và lịch kinh tế có component test và e2e test, web view cho app mobile (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), metadata SSR cho trang JA / EN và đo chuyển đổi GA.</li>
-      <li><b>Đồng xây dựng quy ước AI agent</b> của team (AGENTS.md, quy tắc code). Agent thứ hai (Codex) review từng diff với ngữ cảnh mới, test chạy ở phiên riêng, thay đổi về auth / thanh toán qua cổng chặn trước khi push, và mọi merge đều có người review. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
+      <li><b>Đồng xây dựng quy ước AI agent</b> của team (AGENTS.md, quy tắc code). Agent thứ hai (Codex) review từng diff với ngữ cảnh mới, test chạy ở phiên riêng, thay đổi về auth / thanh toán qua cổng chặn trước khi push, và mọi merge đều có người review. Viết 43 trong khoảng 120 file test của cổng FX (358 test case) cho rút tiền, phí, 2FA, đăng ký và xác thực. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
     </ul>
   </div>
 </div>
@@ -113,7 +113,8 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 
 <div class="entry avoid">
   <div class="row"><span class="org">Viện Trí tuệ Nhân tạo Việt Nam (AIA) · <a class="lk" href="https://aiacademy.edu.vn">aiacademy.edu.vn</a></span><span class="loc">Hà Nội</span></div>
-  <div class="row"><span class="role">Lập trình viên Frontend (Angular)</span><span class="date">2018 – 2020</span></div>
+  <div class="row"><span class="role">Lập trình viên Frontend (Angular) · Bán thời gian</span><span class="date">2018 – 2020</span></div>
+  <div class="ctx">Tham gia từ năm 2 đại học theo lời mời của thầy giáo bộ môn, làm bán thời gian song song với việc học.</div>
   <div class="stack">Angular · TypeScript · RxJS · Reactive Forms · SCSS · REST API</div>
   <ul>
     <li><b>SCA</b>, nền tảng chủ lực của Viện (<a class="lk" href="https://aiacademy.edu.vn/product/he-thong-phan-tich-thong-tin-tren-mang-sca">trang sản phẩm</a>) giám sát tin tức và mạng xã hội cho cơ quan nhà nước và quốc phòng. Xây dựng frontend Angular: dashboard phân loại tin tích cực / tiêu cực, phân tích xu hướng và chủ đề, tóm tắt bằng AI, tin đa ngôn ngữ, thăm dò dư luận, theo dõi tài khoản mục tiêu và xuất báo cáo.</li>
