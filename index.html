@@ -51,7 +51,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
 </header>
 
 <h2><span><span class="hl">Sum</span>mary</span></h2>
-<p class="summary">Frontend engineer with <b>6+ years</b> building production web apps in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing financial platforms</b>: account opening and onboarding, <b>deposits, withdrawals and internal transfers</b> across 5 payment providers and bank transfer, <b>OTP / 2FA-protected transactions</b>, real-time balances and rates, and statement exports for global and Japanese users. At home with the details money UIs depend on: <b>decimal-safe amounts, session and token security, XSS-safe rendering</b>, multi-language (VI / EN / JA) and tested code. I build frontends to scale: <b>modular monorepos and micro-frontends, clear API / data / state / UI layers and lint-enforced dependency rules</b>, with conventions written down so the team builds the same way. 2 years reporting directly to a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
+<p class="summary">Frontend engineer with <b>6+ years</b> building production web apps in React / Next.js, Angular and Vue / Nuxt, including <b>3+ years on customer-facing financial platforms</b>: account opening and onboarding, deposits, withdrawals and internal transfers across 5 payment providers and bank transfer, OTP / 2FA-protected transactions, real-time balances and rates, and statement exports for global and Japanese users. I know the details money UIs depend on: decimal-safe amounts, session and token security, XSS-safe rendering, multi-language (VI / EN / JA) and tested code. I build frontends to scale: modular monorepos and micro-frontends, clear API / data / state / UI layers and lint-enforced dependency rules, with conventions written down so the team builds the same way. 2 years reporting directly to a German manager in English. Focused on secure, reliable frontend for financial and banking products.</p>
 
 <h2><span><span class="hl">Exp</span>erience</span></h2>
 
@@ -64,7 +64,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="proj">
     <div class="row"><span class="proj-title">Payments &amp; money movement</span></div>
     <ul>
-      <li><b>Integrated 5 payment providers</b>: Onramper and AlchemyPay card on-ramps (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), Sticpay e-wallet and Peska, plus <b>JPY bank transfer</b>. Multi-currency deposit / withdraw forms with fees and min/max limits from the API, quick-amount buttons and <b>decimal-safe validation with BigNumber.js</b>.</li>
+      <li><b>Integrated 5 payment providers</b>: Onramper and AlchemyPay card on-ramps (<a class="lk" href="https://bitcastle.io/en/buy-crypto">/buy-crypto</a>), Echelon Pay (JPY), Sticpay e-wallet and Peska, plus JPY bank transfer. Multi-currency deposit / withdraw forms with fees and min/max limits from the API, quick-amount buttons and decimal-safe validation with BigNumber.js.</li>
       <li><b>Internal transfers</b> between the exchange wallet, MT5 and futures; MT5 account opening (leverage, trading password), MT5 wallet with credit and the Web Trader (<a class="lk" href="https://bitcastle.io/en/mt5/web-trader">/mt5/web-trader</a>); Earn subscriptions, early redemption and order-history export (<a class="lk" href="https://bitcastle.io/en/earn">/earn</a>).</li>
       <li><b>Statements &amp; partner reporting</b> on the FX Partner Portal: multi-level IB tree, commission simulator, client and reward reports with filters and CSV export, referral tracking; commission charts in the internal Vue 3 admin. MACS / MACS-AI PAMM investment apps: invest, add / withdraw, orders and transaction history.</li>
     </ul>
@@ -74,16 +74,16 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
     <div class="row"><span class="proj-title">Onboarding, identity &amp; session security</span></div>
     <ul>
       <li><b>Quick Register</b>, the new sign-up flow switched on by backend config with the legacy flow kept isolated: OTP resend locked by a rate-limit countdown, email confirmation, account types (<a class="lk" href="https://bitcastle.io/ja/fx/account-type">/account-type</a>).</li>
-      <li><b>Transaction security</b>: 2FA / OTP step before every withdrawal (incl. MT5), platform-wide forced password reset with mandatory 2FA re-setup, email OTP on the partner portal.</li>
-      <li><b>Session hardening</b>: one shared token-refresh promise (no parallel-refresh race), no client-router caching of auth redirects, sanitised CMS HTML against XSS, hashed client-side keys, regular Node / library security upgrades.</li>
+      <li><b>2FA / OTP step before every withdrawal</b> (incl. MT5), a platform-wide forced password reset with mandatory 2FA re-setup, and email OTP on the partner portal.</li>
+      <li><b>One shared token-refresh promise</b>, so parallel requests never refresh twice; auth redirects kept out of the client-router cache; CMS HTML sanitised against XSS; hashed client-side keys; regular Node / library security upgrades.</li>
     </ul>
   </div>
 
   <div class="proj">
     <div class="row"><span class="proj-title">Architecture &amp; scalability</span></div>
     <ul>
-      <li><b>bitcastle workspace</b>: Nx monorepo of React <b>micro-frontends</b> (FX, MACS and MACS-AI built as independent Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Each app is sliced by domain (deposit, withdraw, wallet, KYC, orders): <b>typed API module → models → Redux Toolkit / Saga slice → hooks → pages</b>, with one Axios core and a separate client per backend (FX, PAMM, MACS-AI). Built MACS / MACS-AI features (order history, account selector, navigation) and a shared, unit-tested PAMM error resolver in the i18n package (error codes → translated messages).</li>
-      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an <b>Nx monorepo on Next.js 16 / React 19</b>, designed to scale: <b>lint-enforced dependency rules</b> (app → ui / data / util, util depends on nothing), separate server and client API layers for Server Components, MUI kept behind in-house wrappers (direct imports are lint errors), and code promoted to a <b>versioned package</b> (nx release, GitHub Packages) only when a second app needs it. BFF session auth (email, social, QR login), TradingView spot trading, a reusable <b>real-time package over MQTT</b> (ref-counted subscriptions, keep-alive), Playwright smoke tests per route on Nx-affected CI; conventions documented for the team and its AI tools.</li>
+      <li><b>bitcastle workspace</b>: Nx monorepo of React micro-frontends (FX, MACS and MACS-AI built as independent Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Each app is split by domain (deposit, withdraw, wallet, KYC, orders) and layered: pages use hooks, hooks read Redux Toolkit / Saga slices, sagas call typed API modules. One Axios core with a separate client per backend (FX, PAMM, MACS-AI). Built MACS / MACS-AI features (order history, account selector, navigation) and a shared, unit-tested PAMM error resolver in the i18n package that maps backend error codes to translated messages.</li>
+      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19, designed to scale: lint-enforced dependency rules (apps depend on ui, data and util libraries; util depends on nothing), separate server and client API layers for Server Components, MUI kept behind in-house wrappers (direct imports are lint errors), and code promoted to a versioned package (nx release, GitHub Packages) only when a second app needs it. BFF session auth (email, social, QR login), TradingView spot trading, a reusable real-time package over MQTT (ref-counted subscriptions, keep-alive), Playwright smoke tests per route on Nx-affected CI; conventions documented for the team and its AI tools.</li>
       <li><b>WebSocket streams</b> for balances, fees and FX rates (tick-rate feed) with safe JPY / USDT conversion of wallet totals.</li>
     </ul>
   </div>
@@ -103,9 +103,9 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="ctx">German-owned outsourcing company. Reported <b>directly to a German manager</b>; specs, stand-ups, demos and code reviews in <b>English</b>.</div>
   <div class="stack">React · TypeScript · GraphQL / Apollo Client · Next.js · Vue.js · Stencil (Web Components) · D3.js · DatoCMS</div>
   <ul>
-    <li><b>Event booking platform</b> for a German business client (private): <b>React + TypeScript + Apollo Client on GraphQL</b>. Booking calendar with drag-and-drop rescheduling and capacity / time-slot conflict checks; <b>ticket export</b> as PDF with QR code and a shareable link for guests; real-time availability via GraphQL subscriptions; role-based screens (admin, organiser, client); DE / EN. Generated types (GraphQL Code Generator), optimistic UI, Jest + React Testing Library.</li>
-    <li><b>Compado</b> (Berlin ad-tech, <a class="lk" href="https://compado.com">compado.com</a>): rebuilt comparison landing pages from Vue 2 as <b>Stencil Web Components</b> (rating cards, comparison rows, questionnaire funnel, lazy images), reviewed by the client's engineer.</li>
-    <li><b>V2X Magazine</b> (Next.js + DatoCMS, SSG with CMS preview) and <b>Neimu CMS</b> (React + D3 analytics dashboard: revenue, status, radar and donut charts).</li>
+    <li><b>Event booking platform</b> for a German business client (private): React + TypeScript + Apollo Client on GraphQL. Booking calendar with drag-and-drop rescheduling and capacity / time-slot conflict checks; ticket export as PDF with QR code and a shareable link for guests; real-time availability via GraphQL subscriptions; role-based screens (admin, organiser, client); DE / EN. Generated types (GraphQL Code Generator), optimistic UI, Jest + React Testing Library.</li>
+    <li><b>Compado</b> (Berlin ad-tech, <a class="lk" href="https://compado.com">compado.com</a>): rebuilt comparison landing pages from Vue 2 as Stencil Web Components (rating cards, comparison rows, questionnaire funnel, lazy images), reviewed by the client's engineer.</li>
+    <li><b>V2X Magazine</b> (Next.js + DatoCMS, SSG with CMS preview) and Neimu CMS (React + D3 analytics dashboard: revenue, status, radar and donut charts).</li>
   </ul>
 </div>
 
@@ -114,7 +114,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="row"><span class="role">Frontend Developer (Angular)</span><span class="date">2018 – 2020</span></div>
   <div class="stack">Angular · TypeScript · RxJS · Reactive Forms · SCSS · REST APIs</div>
   <ul>
-    <li><b>SCA</b>, the institute's flagship platform (<a class="lk" href="https://aiacademy.edu.vn/product/he-thong-phan-tich-thong-tin-tren-mang-sca">product page</a>) for monitoring online news and social media for <b>government and defence agencies</b>. Built the Angular frontend: <b>positive / negative sentiment dashboards</b>, trend and topic analysis, AI summaries, multilingual news, opinion polling, tracking of target accounts and exportable reports.</li>
+    <li><b>SCA</b>, the institute's flagship platform (<a class="lk" href="https://aiacademy.edu.vn/product/he-thong-phan-tich-thong-tin-tren-mang-sca">product page</a>) for monitoring online news and social media for government and defence agencies. Built the Angular frontend: positive / negative sentiment dashboards, trend and topic analysis, AI summaries, multilingual news, opinion polling, tracking of target accounts and exportable reports.</li>
     <li>Data dashboards for enterprise clients such as <b>Minh Phu Seafood Group</b>: data tables, charts and reactive forms on RxJS and REST APIs, with the AI/NLP and backend teams.</li>
   </ul>
 </div>
@@ -124,7 +124,7 @@ a.lk { color:var(--accent); text-decoration:none; font-weight:400; } a.lk:hover 
   <div class="row"><span class="org">Ghostfolio · <a class="lk" href="https://github.com/ghostfolio/ghostfolio">github.com/ghostfolio/ghostfolio</a></span><span class="date">Nov 2026</span></div>
   <div class="stack">Angular · Nx · TypeScript · RxJS · Jest</div>
   <ul>
-    <li>Open-source wealth-management platform (~9.8k ★). Contributed <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date in the markets overview and watchlist showed <b>one day early for users behind UTC</b>, because market data is stored at midnight UTC and rendered in local time. Converted it to the local calendar date in the data layer, following the maintainers' approach, and added <b>time-zone-specific Jest tests</b> (custom jsdom environment) that fail without the fix.</li>
+    <li>Open-source wealth-management platform (~9.8k ★). Contributed <a class="lk" href="https://github.com/ghostfolio/ghostfolio/pull/8496">PR #8496</a>: the “Last All Time High” date in the markets overview and watchlist showed <b>one day early for users behind UTC</b>, because market data is stored at midnight UTC and rendered in local time. Converted it to the local calendar date in the data layer, following the maintainers' approach, and added time-zone-specific Jest tests (custom jsdom environment) that fail without the fix.</li>
   </ul>
 </div>
 
