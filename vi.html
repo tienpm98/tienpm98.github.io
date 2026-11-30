@@ -80,6 +80,22 @@ table.skills td.k { width:19%; color:#000; font-weight:700; text-align:left; pad
 table.skills td.v { color:var(--text); }
 h2.avoid, table.skills.avoid { break-inside:auto; }
 table.skills tr { break-inside:avoid; }
+
+/* airy: more spacing, 3 pages OK */
+@page { size: A4; margin: 15mm 16mm 14mm; }
+body { line-height:1.45; }
+header { margin-bottom:12pt; }
+.contact { margin-top:5pt; }
+h2 { margin:15pt 0 6pt; padding-bottom:2.5pt; }
+p.summary { line-height:1.55; }
+.entry { margin-bottom:11pt; }
+.ctx { margin:3pt 0 4pt; line-height:1.45; }
+.stack { margin:2pt 0 5pt; }
+.proj { margin:9pt 0 0 0; }
+ul { margin:3pt 0 0; }
+li { margin:0 0 3.5pt; line-height:1.45; }
+table.skills td { padding:3pt 0; line-height:1.45; }
+h2 { break-after:avoid; } h2:has(+ table.skills) { break-before:page; }
 </style></head><body>
 
 <header>
@@ -121,7 +137,6 @@ table.skills tr { break-inside:avoid; }
     <div class="row"><span class="proj-title">Kiến trúc &amp; khả năng mở rộng</span></div>
     <ul>
       <li><b>bitcastle workspace</b>: Nx monorepo gồm các micro-frontend React (FX, MACS, MACS-AI là các remote Webpack Module Federation) dùng chung package auth, socket, i18n và UI. Mỗi app chia theo nghiệp vụ và tách lớp: trang dùng hook, hook đọc slice Redux Toolkit / Saga, saga gọi module API có kiểu. Làm các tính năng MACS / MACS-AI và bộ xử lý lỗi PAMM dùng chung, chuyển mã lỗi backend thành thông báo đã dịch, có unit test.</li>
-      <li><b>Chủ động xây lại</b> sàn Nuxt 2 thành Nx monorepo trên Next.js 16 / React 19: quy tắc phụ thuộc giữa app, ui, data, util do lint kiểm soát, tách lớp API phía server và client cho Server Components, MUI nằm sau wrapper nội bộ, chỉ tách package có version (nx release) khi có app thứ hai cần. Xác thực phiên qua BFF (email, mạng xã hội, QR), giao dịch spot với TradingView, package realtime MQTT dùng lại được, smoke test Playwright cho từng route trên CI theo Nx-affected.</li>
       <li><b>Luồng WebSocket</b> cho số dư, phí và tỷ giá FX (feed tick-rate), quy đổi JPY / USDT an toàn cho tổng ví.</li>
     </ul>
   </div>
@@ -130,7 +145,8 @@ table.skills tr { break-inside:avoid; }
     <div class="row"><span class="proj-title">Tương tác khách hàng, mobile &amp; team</span></div>
     <ul>
       <li>Hệ thống điểm thưởng (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) có deep link vào app mobile, campaign và giải đấu giao dịch (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), thông báo có chế độ khách, trang tỷ giá và lịch kinh tế có component test và e2e test, web view cho app mobile (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), metadata SSR cho trang JA / EN và đo chuyển đổi GA.</li>
-      <li><b>Đồng xây dựng quy ước AI agent</b> của team (AGENTS.md, quy tắc code). Agent thứ hai (Codex) review từng diff với ngữ cảnh mới, test chạy ở phiên riêng, thay đổi về auth / thanh toán qua cổng chặn trước khi push, và mọi merge đều có người review. Viết 43 trong khoảng 120 file test của cổng FX (358 test case) cho rút tiền, phí, 2FA, đăng ký và xác thực. Phỏng vấn ứng viên Frontend và review MR của đồng nghiệp.</li>
+      <li><b>Phát triển có AI hỗ trợ, người duyệt cuối</b>: cùng team viết AGENTS.md và quy tắc code cho Claude Code và Codex. Mỗi thay đổi đi theo plan → code → agent thứ hai review → test, và mọi merge đều có người review. Thay đổi về auth và thanh toán được kiểm tra thêm trước khi push.</li>
+      <li><b>Test cho luồng tiền</b>: viết 43 trong khoảng 120 file test của cổng FX (358 test case) cho rút tiền, phí, 2FA, đăng ký và xác thực.</li>
     </ul>
   </div>
 </div>

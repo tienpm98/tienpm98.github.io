@@ -78,6 +78,22 @@ table.skills td.k { width:19%; color:#000; font-weight:700; text-align:left; pad
 table.skills td.v { color:var(--text); }
 h2.avoid, table.skills.avoid { break-inside:auto; }
 table.skills tr { break-inside:avoid; }
+
+/* airy: more spacing, 3 pages OK */
+@page { size: A4; margin: 15mm 16mm 14mm; }
+body { line-height:1.45; }
+header { margin-bottom:12pt; }
+.contact { margin-top:5pt; }
+h2 { margin:15pt 0 6pt; padding-bottom:2.5pt; }
+p.summary { line-height:1.55; }
+.entry { margin-bottom:11pt; }
+.ctx { margin:3pt 0 4pt; line-height:1.45; }
+.stack { margin:2pt 0 5pt; }
+.proj { margin:9pt 0 0 0; }
+ul { margin:3pt 0 0; }
+li { margin:0 0 3.5pt; line-height:1.45; }
+table.skills td { padding:3pt 0; line-height:1.45; }
+h2 { break-after:avoid; } h2:has(+ table.skills) { break-before:page; }
 </style></head><body>
 
 <header>
@@ -119,7 +135,6 @@ table.skills tr { break-inside:avoid; }
     <div class="row"><span class="proj-title">Architecture &amp; scalability</span></div>
     <ul>
       <li><b>bitcastle workspace</b>: Nx monorepo of React micro-frontends (FX, MACS, MACS-AI as Webpack Module Federation remotes) on shared auth, socket, i18n and UI packages. Apps are split by domain and layered: pages use hooks, hooks read Redux Toolkit / Saga slices, sagas call typed API modules. Built MACS / MACS-AI features and a shared, unit-tested PAMM error resolver that maps backend error codes to translated messages.</li>
-      <li><b>Self-initiated rebuild</b> of the Nuxt 2 exchange as an Nx monorepo on Next.js 16 / React 19: lint-enforced dependency rules between app, ui, data and util libraries, separate server and client API layers for Server Components, MUI behind in-house wrappers, and versioned packages (nx release) only when a second app needs them. BFF session auth (email, social, QR), TradingView spot trading, a reusable MQTT real-time package, Playwright smoke tests per route on Nx-affected CI.</li>
       <li><b>WebSocket streams</b> for balances, fees and FX rates (tick-rate feed) with safe JPY / USDT conversion of wallet totals.</li>
     </ul>
   </div>
@@ -128,7 +143,8 @@ table.skills tr { break-inside:avoid; }
     <div class="row"><span class="proj-title">Customer engagement, mobile &amp; team</span></div>
     <ul>
       <li>Points &amp; rewards (<a class="lk" href="https://bitcastle.io/ja/fx/point-system">/point-system</a>) with deep links into the mobile app, campaigns and trading competitions (<a class="lk" href="https://bitcastle.io/ja/fx/emperor">/emperor</a>), notifications with guest mode, market-rates and economic-calendar pages with component and e2e tests, mobile-app web views (<a class="lk" href="https://bitcastle.io/en/download-app">/download-app</a>), SSR metadata for JA / EN pages and GA conversion tracking.</li>
-      <li><b>Co-authored the team's AI-agent conventions</b> (AGENTS.md, coding rules). A second agent (Codex) reviews each diff in a fresh context, tests run in a separate session, auth / payment changes hit a pre-push gate, and every merge gets human review. Wrote 43 of the FX portal's ~120 test files (358 cases) on withdraw, fees, 2FA, sign-up and auth. Interview Frontend candidates and review teammates' MRs.</li>
+      <li><b>AI-assisted development with human review</b>: wrote the team's AGENTS.md and coding rules for Claude Code and Codex together with teammates. Each change goes plan → code → review by a second agent → tests, and a person reviews every merge. Auth and payment changes get an extra check before push.</li>
+      <li><b>Tests on money flows</b>: wrote 43 of the FX portal's ~120 test files (358 cases) for withdrawals, fees, 2FA, sign-up and auth.</li>
     </ul>
   </div>
 </div>
